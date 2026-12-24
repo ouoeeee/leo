@@ -738,17 +738,7 @@
     <!-- 스페셜 뙅스 -->
     <section class="page sec" id="thanks" aria-label="스페셜 뙅스">
       <div class="sh rv"><b>SPECIAL THANKS</b><span lang="ja">縁側の常連たち</span></div>
-      <a class="hbf rv" href="https://x.com/ahee02_" target="_blank" rel="noopener">
-        <span class="hbf-label"><span>WIFE</span></span>
-        <span class="hbf-img"><img src="6de0efa199.webp" alt="아히" loading="lazy">
-          <span class="hbf-sub"><span>저희 누나에요. 보지마세요. 저만 볼거에요.</span></span>
-        </span>
-        <span class="hbf-cap">
-          <span class="hbf-name"><b>아히</b><em>@AHEE02_ ↗</em></span>
-          <span class="hbf-role">아내</span>
-        </span>
-      </a>
-      <nav class="thanks" aria-label="트친 링크" style="margin-top:34px">
+      <nav class="thanks" aria-label="트친 링크">
         <a class="tk rv" href="https://t.co/AdwBYfDa0K" target="_blank" rel="noopener"><span class="av"><img src="b7455d1f66.jpg" alt="" loading="lazy"></span><b>리원</b><span>바로가기 ↗</span></a>
         <a class="tk rv" href="https://oniru.luv3r.me/" target="_blank" rel="noopener"><span class="av"><img src="c7d5972bb6.jpg" alt="" loading="lazy"></span><b>오니루</b><span>oniru.luv3r.me</span></a>
         <a class="tk rv" href="https://ttyobi030.luv3r.me/" target="_blank" rel="noopener"><span class="av"><img src="dfd09ea49e.jpg" alt="" loading="lazy"></span><b>툐비</b><span>ttyobi030.luv3r.me</span></a>
@@ -821,12 +811,7 @@ const CONFIG = {
   cover:    IMG['cover.webp'],
   coverPos: '50% 0%',            // 사진 초점 (가로% 세로%) — 얼굴이 잘리면 숫자 조절
   catch:    ['', '…뭐야.'],   // [일본어, 한국어] 표지 캐치프레이즈
-  lines: [                         // 표지 아래 자막 (돌아가며 나와요)
-    ['', '...누나 언제와요.'],
-    ['', '...누나 기다린거 아니거든요.'],
-    ['', '왜 저는 안봐줘요?'],
-    ['', '나도 남잔데.']
-  ],
+  lines: [],                       // 표지 아래 자막 (비워두면 안 보여요)
 
   /* ── 소개 (INTRODUCTION) ──
      대사: [일본어, 한국어, '오른쪽 정렬이면 r']
@@ -843,14 +828,11 @@ const CONFIG = {
   ],
 
   /* ── 부부 ── */
-  wedSub:   '夫婦 · 狐と犬',
+  wedSub:   '夫婦',
   me:       { tag:'',   name:'레오', sub:'여우 · OWNER 허거덩', link:'' },
-  partner:  { tag:'', name:'아히',   sub:'강아지 · OWNER 아히', link:'https://sinahee.github.io/AHI/' },
-  wedHero:  { img:IMG['marry1.webp'], ja:'', ko:'…계란 타는데. 나 안 보고 뭐 해.' },
-  wedStills: [
-    { img:IMG['marry2.webp'], ja:'', ko:'책 말고 나 봐.' },
-    { img:IMG['marry3.webp'], ja:'', ko:'…뭘 그렇게 놀라. 아직 아무것도 안 했는데.' }
-  ],
+  partner:  { tag:'', name:'', sub:'', link:'' },   // 이름을 비워두면 안 보여요
+  wedHero:  null,                  // 사진 넣을 때: { img:'파일.webp', ja:'', ko:'자막' }
+  wedStills: [],
 
   /* ── 캐릭터 프롬프트 (내용은 비워둠) ── */
   chars: [
@@ -915,48 +897,12 @@ const CONFIG = {
         size 글자 크기(px) / rot 기울기(도) / color 글자색 / stroke 테두리색 / st 테두리 두께 / skew 찌그러짐 / blur 번짐 / right:true 오른쪽 기준
      { ep:'EP.01', title:'제목' }   { page:true, layout:'A', panels:[ 칸 5개 {img, pos, bubbles, sfx} ] }
      { img:'파일', bubbles:[..], sfx:[..] }   { text:'나레이션' }   { gap:60 }   { end:'TO BE CONTINUED' }   */
-  story: [
-    { ep:'EP.01', title:'그러게 비 맞고 다니지 말랬지' },
-    { gap:20 },
-    /* ── 1페이지 (만화 5칸). 사진이 오면 ph 대신 img:'파일.webp' 를 적어요 ── */
-    { page:true, layout:'A', panels:[
-        { img:IMG['story_1_1.webp'], pos:'50% 45%',
-          bubbles:[ {text:'으으… 머리 아파~', x:'1%', y:'2%', type:'wavy'} ],
-          sfx:[ {text:'콜록', x:'62%', y:'76%', size:20, rot:-8} ] },
-        { img:IMG['story_1_2.webp'], pos:'50% 28%',
-          bubbles:[ {text:'그러게 비 맞고\n다니지 말랬지.', x:'44%', y:'64%', up:true} ] },
-        { img:IMG['story_1_3.webp'], pos:'50% 40%',
-          bubbles:[ {text:'…열 있잖아.', x:'3%', y:'42%', ot:true, fs:11}, {text:'…손 시원하다. 좋아.', x:'3%', y:'9%', right:true, nf:true, mid:true, type:'cloud', fs:6.5} ] },
-        { img:IMG['story_1_4.webp'], pos:'50% 40%',
-          bubbles:[ {text:'입 벌려.\n말 많아.', x:'66%', y:'4%', type:'box'} ],
-          sfx:[ {text:'삐빅', x:'1%', y:'38%', size:17, rot:6} ] },
-        { img:IMG['story_1_5.webp'], pos:'50% 30%', tf:'scale(1.08)', to:'45% 0',
-          bubbles:[ {text:'나 잔해\n너무 좋아.', x:'41%', y:'10%', type:'circle', fl:true, ts:true, fs:7.5}, {text:'……열 때문이야!', x:'1%', y:'66%', oc:true, fs:8} ] }
-      ] },
-    { gap:50 },
-    /* ── 컷 6 · 부엌 ── */
-    { img:IMG['story_6.webp'],
-      bubbles:[ {text:'…망했네.', x:'66%', y:'51%', type:'wavy', fs:16} ],
-      sfx:[ {text:'치이익', x:'22%', y:'77%', size:40, rot:-10, color:'#ffb347'} ] },
-    { gap:30 },
-    /* ── 컷 7 · 문틈 ── */
-    { img:IMG['story_7.webp'],
-      bubbles:[ {text:'그냥 먹어도 돼.\n잔해가 만든 거면.', x:'3%', y:'9%', fl:true} ] },
-    { gap:70 },
-    { text:'밤이 깊었다.' },
-    { gap:70 },
-    /* ── 컷 8 · 밤 ── */
-    { img:IMG['story_8.webp'],
-      sfx:[ {text:'쿨쿨', x:'70%', y:'36%', size:28, rot:-6, color:'#cfe3ff'} ] },
-    { gap:60 },
-    { end:'TO BE CONTINUED' },
-    { gap:60 }
-  ],
+  story: [],                       // 비워두면 '준비중' 이 보여요
 
   /* ── 마지막 페이지 ── */
   endImg:   IMG['end_leo.webp'],
   end:      ['...벌써가요?\n...가지마요.', ''],   // \n = 줄바꿈
-  bill:     'AHEE02_ PICTURES presents',          // 크레딧 첫 줄
+  bill:     '',          // 크레딧 첫 줄
   year:     '2026'
 };
 /* ════════════════════════ 여기 아래는 안 고쳐도 돼요 ════════════════════════ */
@@ -973,12 +919,12 @@ const CONFIG = {
   const kv=$('#kvImg'); kv.src=C.cover; kv.style.objectPosition=C.coverPos||'50% 30%';
   txt('#catchJa',C.catch[0]); txt('#catchKo',C.catch[1]);
   const kvT=C.kvTitle||C.title; txt('#kvTitle',kvT); $('#kvTitle').classList.toggle('single',[...kvT].length===1); txt('#kvEn',C.titleEn); txt('#kvHanko',C.hanko); txt('#kvStar',C.star);
-  $('#kvBill').innerHTML=`${esc(C.bill)} &nbsp;·&nbsp; OWNER <b>${esc(C.owner)}</b><br>CO-STARRING <b>${esc(C.partner.name)}</b> &nbsp;·&nbsp; ©${esc(C.year)} ${esc(C.owner)}`;
+  $('#kvBill').innerHTML=`${C.bill?esc(C.bill)+' &nbsp;·&nbsp; ':''}OWNER <b>${esc(C.owner)}</b><br>${C.partner.name?`CO-STARRING <b>${esc(C.partner.name)}</b> &nbsp;·&nbsp; `:''}©${esc(C.year)} ${esc(C.owner)}`;
 
   /* 표지 자막 */
   const sl=$('#subline'); let ki=0;
   const setSl=i=>{ const L=C.lines[i]||['','']; sl.children[0].textContent=L[0]; sl.children[1].textContent=L[1]; };
-  setSl(0);
+  if(C.lines.length) setSl(0); else sl.style.display='none';
   if(!reduce && C.lines.length>1) setInterval(()=>{ sl.classList.add('swap'); setTimeout(()=>{ ki=(ki+1)%C.lines.length; setSl(ki); sl.classList.remove('swap'); },450); },4000);
 
   /* 소개 */
@@ -989,11 +935,11 @@ const CONFIG = {
   /* 부부 */
   txt('#wedSub',C.wedSub);
   const fig=(o)=>`<img src="${esc(o.img)}" alt="" loading="lazy"><figcaption class="wsub"><span class="ja" lang="ja">${esc(o.ja)}</span><span class="ko">${esc(o.ko)}</span></figcaption>`;
-  const hero=$('#wedHero'); hero.innerHTML=fig(C.wedHero);
-  const hi=new Image(); hi.onload=()=>{ hero.style.aspectRatio=hi.naturalWidth+'/'+hi.naturalHeight; }; hi.src=C.wedHero.img;
+  const hero=$('#wedHero'); if(C.wedHero){ hero.innerHTML=fig(C.wedHero);
+  const hi=new Image(); hi.onload=()=>{ hero.style.aspectRatio=hi.naturalWidth+'/'+hi.naturalHeight; }; hi.src=C.wedHero.img; } else hero.style.display='none';
   const who=p=>{ const inner=`<small lang="ja">${esc(p.tag)}</small><b>${esc(p.name)}</b><span>${esc(p.sub)}${okUrl(p.link)?' ↗':''}</span>`;
     return okUrl(p.link)?`<a class="own-link" href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`; };
-  $('#wedOwners').innerHTML=who(C.me)+'<i aria-hidden="true">×</i>'+who(C.partner);
+  $('#wedOwners').innerHTML=who(C.me)+(C.partner.name?'<i aria-hidden="true">×</i>'+who(C.partner):''); if(!C.partner.name) $('#wedOwners').style.gridTemplateColumns='minmax(0,1fr)';
   $('#wedStills').innerHTML=C.wedStills.map(s=>`<figure class="wed-still rv">${fig(s)}</figure>`).join('');
   $$('#wedStills .wed-still img').forEach(img=>img.addEventListener('load',()=>{ img.parentElement.style.aspectRatio=img.naturalWidth+'/'+img.naturalHeight; }));
 
@@ -1045,7 +991,7 @@ const CONFIG = {
     const media=x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:`<div class="wt-ph">${esc(x.ph||'사진 자리')}</div>`;
     return `<figure><div class="wt-img${x.img?'':' wt-phbox'}"${x.img?'':` style="aspect-ratio:${esc(x.ratio||'4/5')}"`}>${media}${bub}</div>${cap}</figure>`;
   };
-  $('#webtoon').innerHTML=story.length?story.map(wtItem).join(''):'<p class="wt-empty">곧 추가돼요.</p>';
+  $('#webtoon').innerHTML=story.length?story.map(wtItem).join(''):'<p class="wt-empty">준비중</p>';
   const veil=$('#veil'), sheet=$('#sheet'), shPre=$('#shPre'), shTabs=$('#shTabs'), shCopy=$('#shCopy'); let opener=null, curTabs=[];
   const showTab=k=>{ const t=curTabs[k]; shPre.textContent=t&&t[1]?t[1]:'(아직 비어 있어요)'; shPre.classList.toggle('empty',!(t&&t[1])); shPre.parentElement.scrollTop=0; shCopy.disabled=!(t&&t[1]); };
   const openSheet=(c,btn)=>{ opener=btn; curTabs=c.tabs||[]; txt('#shName',c.name); txt('#shRole',c.role);
@@ -1082,7 +1028,7 @@ const CONFIG = {
   if(okUrl(C.xLink) && okUrl(C.lity) && links.length>1){ links.push(links.shift()); const lp=links.splice(links.length-2,1)[0]; links.unshift(lp); }  // 리핀이 맨 앞, 트위터가 맨 끝
   if(links.length>=4){ const t=links[0]; links[0]=links[3]; links[3]=t; }  // ZETA 맨 앞, 리핀 4번째
   $('#introLinks').innerHTML=links.join('');
-  $('#endBill').innerHTML=`${esc(C.bill)} &nbsp; "${esc(C.titleEn)}"<br>OWNER <b>${esc(C.owner)}</b>`;
+  $('#endBill').innerHTML=`${C.bill?esc(C.bill)+' &nbsp; ':''}"${esc(C.titleEn)}"<br>OWNER <b>${esc(C.owner)}</b>`;
   txt('#copyr','©'+C.year+' '+C.owner);
 
   /* 넘기기 · 메뉴 */
