@@ -139,6 +139,11 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 .rel{display:contents}.rel button{display:flex;align-items:center;gap:8px;padding-left:5px}.rel img{width:28px;height:34px;object-fit:cover}
 .ar{position:absolute;z-index:2;top:50%;width:50px;height:76px;margin-top:-38px;font-size:26px;color:#fff;text-shadow:0 2px 8px #000}#prev{right:100%}#next{left:100%}
 @media(max-width:899px){#card.back~.ar{display:none}.ar{background:#0009;height:60px;width:42px;margin-top:-30px}#prev{right:auto;left:-14px}#next{left:auto;right:-14px}}
+/* 치비 스티커: 사진 둘레에 톡톡 붙음 */
+#stk button{position:absolute;z-index:2;width:46%;aspect-ratio:1;transform:rotate(var(--r));cursor:pointer}#stk img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0009);pointer-events:none}
+#stk button:nth-child(1){--r:-9deg;left:-68%;top:4%}#stk button:nth-child(2){--r:8deg;right:-70%;top:14%}#stk button:nth-child(3){--r:7deg;left:-74%;bottom:2%}#stk button:nth-child(4){--r:-7deg;right:-66%;bottom:0}
+#card.back~#stk{opacity:.35;pointer-events:none}#stk{transition:opacity .3s}
+@media(max-width:899px){#stk button{width:34%}#stk button:nth-child(1){left:-13%;top:-9%}#stk button:nth-child(2){right:-13%;top:62%}#stk button:nth-child(3){left:-13%;bottom:4%}#stk button:nth-child(4){right:-12%;top:-8%}#card.back~#stk{opacity:0}}
 #strip{display:flex;gap:7px;max-width:100%;overflow-x:auto;padding:10px 14px 16px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
 #strip button{flex:none;width:42px;height:56px;padding:3px 3px 8px;background:#e6e7e0;opacity:.45;transition:.25s}#strip img{width:100%;height:100%;object-fit:cover}#strip button.on{opacity:1;transform:translateY(-7px) rotate(-3deg)}
 
@@ -212,7 +217,7 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 <section class="view" id="one" role="dialog" aria-modal="true" aria-labelledby="oN" hidden>
   <button class="x" id="oX" aria-label="내려놓기">✕</button>
   <div id="pic"><div id="card"><button class="sd ft" id="flipA" aria-label="사진 뒤집기"><span><img id="oI" alt=""></span><b id="oF"></b></button>
-    <div class="sd bk" id="flipB"><h2 id="oN"></h2><p id="oS"></p><div class="pt" id="oT"></div><pre id="oP"></pre></div></div>
+    <div class="sd bk" id="flipB"><h2 id="oN"></h2><p id="oS"></p><div class="pt" id="oT"></div><pre id="oP"></pre></div></div><div id="stk"></div>
     <button class="ar" id="prev" aria-label="이전 사진">←</button><button class="ar" id="next" aria-label="다음 사진">→</button></div>
   <div class="act"><button class="tape" id="flip"></button><button class="tape" id="copy">프롬 복사</button><span class="rel" id="oR"></span></div>
   <div id="strip"></div>
@@ -513,7 +518,7 @@ let mem={};try{mem=JSON.parse(localStorage.leo||'{}')}catch(e){}
 const keep=(k,v)=>{mem[k]=v;try{localStorage.leo=JSON.stringify(mem)}catch(e){}};
 
 /* ── 캐릭터 정리: 성별 · 종족은 프롬프트를 읽고 알아서 나눔 (tags 를 직접 적으면 그것도 같이) ── */
-const KIND=[[/fox/i,'여우','수인'],[/rabbit|bunny/i,'토끼','수인'],[/otter/i,'해달','수인'],[/wolf (ears|beast|boy|girl)|wolfman/i,'늑대','수인'],[/lynx/i,'스라소니','수인'],[/nekomata|cat (girl|boy|ears)/i,'고양이','수인'],[/dog (ears|beast)|puppy|samoyed/i,'강아지','수인'],[/panther/i,'흑표범','수인'],[/sheep|lamb (ears|horn)/i,'양','수인'],[/crocodile/i,'악어','수인'],[/crow (wing|beast|demi)|raven/i,'까마귀','수인'],[/beastman|demi-human/i,'수인','수인'],[/dragon/i,'용','인외'],[/dokkaebi/i,'도깨비','인외'],[/angel|feather wings/i,'천사','인외'],[/demon/i,'악마','인외'],[/ghost/i,'귀신','인외'],[/vampire/i,'뱀파이어','인외']];
+const KIND=[[/fox/i,'여우','수인'],[/rabbit|bunny/i,'토끼','수인'],[/otter/i,'해달','수인'],[/wolf (ears|beast|boy|girl)|wolfman/i,'늑대','수인'],[/lynx/i,'스라소니','수인'],[/nekomata|cat (girl|boy|ears)/i,'고양이','수인'],[/dalmatian/i,'달마시안','수인'],[/dog (ears|beast)|puppy|samoyed/i,'강아지','수인'],[/panther/i,'흑표범','수인'],[/sheep|lamb (ears|horn)/i,'양','수인'],[/crocodile/i,'악어','수인'],[/crow (wing|beast|demi)|raven/i,'까마귀','수인'],[/beastman|demi-human/i,'수인','수인'],[/dragon/i,'용','인외'],[/skeletal wings/i,'뼈 날개','인외'],[/dokkaebi/i,'도깨비','인외'],[/angel|feather wings/i,'천사','인외'],[/demon/i,'악마','인외'],[/ghost/i,'귀신','인외'],[/vampire/i,'뱀파이어','인외']];
 const read=(t)=>{const s=String(t||''),k=KIND.filter(x=>x[0].test(s)),g=/^[^a-z]*(?:character \w,)?\s*(boy|girl)/i.exec(s);return{sex:g?(g[1].toLowerCase()==='boy'?'남캐':'여캐'):'',kinds:k.map(x=>x[1]),group:k.length?(k.some(x=>x[2]==='수인')?'수인':'인외'):'인간'}};
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(c=>{const n=c.charCodeAt()-44032;return n>=0&&n<11172?CHO[n/588|0]:c}).join('');
 const LIB={oc:D.자캐,dream:D.드림,pair:D.자관},NAME={oc:'자캐',dream:'드림',pair:'자관'};
@@ -602,6 +607,8 @@ const open1=(c,rep)=>{from=from||document.activeElement;if(rep){history.replaceS
 const show=c=>{if(cur===c)return;const first=!cur;cur=c;set=list.includes(c)?list:LIB[c.k];tab=0;one.hidden=false;react(c);side(false);
   $('oI').src=th(c.img);const im=new Image();im.onload=()=>{if(cur===c)$('oI').src=c.img};im.src=c.img;$('oI').alt=c.name;$('oI').style.objectPosition=c.pos||'50% 20%';
   if(!calm)$('pic').animate(first?[{transform:'translateY(60px) scale(.55) rotate(-9deg)',opacity:0},{transform:'none',opacity:1}]:[{transform:'translateX(30px) rotate(3deg)',opacity:.2},{transform:'none',opacity:1}],{duration:first?480:260,easing:'cubic-bezier(.2,.9,.3,1.2)'});
+  $('stk').innerHTML=(c.스티커||[]).slice(0,4).map((f,i)=>`<button data-i="${i}" aria-label="${esc(c.name)} 스티커 ${i+1}"><img src="${esc(f)}" alt=""></button>`).join('');
+  if(!calm)[...$('stk').children].forEach((b,i)=>b.animate([{opacity:0,transform:'rotate(var(--r)) scale(1.7)'},{opacity:1,transform:'rotate(var(--r)) scale(.93)',offset:.7},{opacity:1,transform:'rotate(var(--r)) scale(1)'}],{duration:330,delay:(first?480:260)+i*150,fill:'backwards',easing:'ease-out'}));
   $('oN').textContent=$('oF').textContent=c.name;$('oS').textContent=[c.sub,...c.tags.filter(t=>c.k!=='pair')].filter(Boolean).join(' · ');
   const rel=c.k==='pair'?[...LIB.oc,...LIB.dream].filter(x=>c.who.includes(x.name)):LIB.pair.filter(x=>x.who.includes(c.name));
   $('oR').innerHTML=rel.map(x=>`<button class="tape" data-u="${esc(url(x))}">${pic(x)}${esc(x.name)}</button>`).join('');
@@ -610,6 +617,7 @@ const show=c=>{if(cur===c)return;const first=!cur;cur=c;set=list.includes(c)?lis
   for(const d of[1,-1]){const n=set[(i+d+set.length)%set.length];if(n)new Image().src=n.img}prm();if(first)$('oX').focus({preventScroll:true})};
 const prm=()=>{const ks=Object.keys(cur.prompt||{});$('oT').innerHTML=ks.length>1?ks.map((k,i)=>`<button data-i="${i}" aria-pressed="${i===tab}">${esc(k)}</button>`).join(''):'';$('oP').textContent=cur.prompt?.[ks[tab]]||'';$('copy').hidden=!ks.length};
 const step=d=>{const i=set.indexOf(cur);open1(set[(i+d+set.length)%set.length],1)},shut=()=>{if(cur)location.hash=cur.k};
+$('stk').onclick=e=>{const b=e.target.closest('button');if(b&&!calm)b.animate([0,-14,12,-7,0].map((d,i)=>({transform:`translateY(${i%2?-9:0}px) rotate(calc(var(--r) + ${d}deg))`})),{duration:520})};
 $('oX').onclick=shut;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('flip').onclick=()=>side(!$('card').classList.contains('back'));
 let swiped=0;$('flipA').onclick=()=>{if(performance.now()-swiped>350)side(true)};
 one.addEventListener('click',e=>{if(e.target===one)shut()});
