@@ -153,6 +153,24 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 #dn{display:block;padding:8px 16px;font:500 15px var(--fs);color:#c3d2d6;animation:tp 1.9s infinite}
 #info{overflow:visible;padding:10px 18px 30px}.nv{padding:0 2px 6px;background:#030708}.ar{width:40px}}
 
+/* ── 자물쇠 달린 사진첩: 정실 유에 ── */
+#wYue{left:872px;top:676px;width:158px;height:146px;z-index:2;cursor:pointer}#wYue svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 8px #000b)}#wYue .hs{transform-box:fill-box;transform-origin:15% 90%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}#wYue.op .hs{transform:translateY(-9px) rotate(-26deg)}
+#yue{--pl:#c58fb6;background:radial-gradient(90% 60% at 18% 0,#3a1f35,#0000 70%),radial-gradient(80% 60% at 100% 100%,#241427,#0000 70%),#0e090e;color:#f3ebf0}
+.yw{max-width:1360px;margin:auto;padding:104px max(4vw,18px) 70px;display:grid;grid-template-columns:minmax(250px,.62fr) 2fr;gap:max(4vw,34px);align-items:start}
+.yh{position:sticky;top:104px}.yh h1{font:600 clamp(48px,5vw,76px)/1.05 var(--fs);letter-spacing:-.01em}.yh .wh{margin-top:10px;font:500 18px/1.55 var(--fs);color:#cbb3c4}
+.dd{margin-top:34px;font:600 25px/1.3 var(--fs)}.dd b{display:block;font:600 clamp(74px,7.4vw,118px)/1 var(--fs);color:var(--pl);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.dd small{display:block;margin-top:12px;font:500 16px/1.7 var(--fs);color:#cbb3c4}
+.yl{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 20px;background:#f3ebf0;color:#2a1526;font:600 17px var(--fs);text-decoration:none}.yl:hover{background:var(--pl)}
+#say{pointer-events:none}.yp span,.wh,.ye,#yv p{word-break:keep-all}
+.yg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px;grid-auto-flow:dense}
+.yp{position:relative;display:block;text-align:left;padding:10px 10px 0;background:#f4f0ee;color:#2a1a27;box-shadow:0 16px 30px #0009;transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}button.yp{cursor:pointer}button.yp:hover,button.yp:focus-visible{transform:rotate(0) translateY(-6px);z-index:2}
+.yp.w{grid-column:span 2}.yp i{display:block;aspect-ratio:832/1216;overflow:hidden;background:#1c121b}.yp.w i{aspect-ratio:1690/1216}.yp img{width:100%;height:100%;object-fit:cover;display:block}
+.yp span{display:block;padding:12px 4px 16px;font:500 16px/1.5 var(--fs)}
+.yp.no i{display:grid;place-items:center;font:500 15px var(--fs);font-style:normal;color:#d9c3d2;background:linear-gradient(160deg,#4b2c46,#1b1019 62%,#352131);background-size:220% 220%;animation:dv 7s infinite alternate ease-in-out}@keyframes dv{to{background-position:100% 100%}}
+.ye{grid-column:1/-1;margin-top:26px;font:500 22px/1.7 var(--fs);color:#cbb3c4}
+#yv{position:fixed;inset:0;z-index:58;display:grid;grid-template-rows:1fr auto;justify-items:center;background:#0a060af2;padding:64px 12px 26px;touch-action:pan-y}#yv img{align-self:center;max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;border:8px solid #f4f0ee;border-bottom-width:26px;box-shadow:0 30px 70px #000}#yv p{max-width:36em;padding:18px 58px 0;min-height:76px;text-align:center;font:500 20px/1.6 var(--fs)}
+#yv button{position:absolute;width:50px;height:60px;color:#fff;font-size:24px}#yvX{right:10px;top:6px}#yvP{left:2px;bottom:30px}#yvN{right:2px;bottom:30px}
+@media(max-width:899px){.yw{display:block;padding:92px 16px 50px}.yh{position:static}.yh h1{font-size:56px}.dd{margin-top:22px}.dd b{font-size:92px}.yg{margin-top:38px;grid-template-columns:1fr 1fr;gap:20px 14px}.yp{padding:7px 7px 0}.yp span{font-size:15px;padding:9px 3px 13px}}
+
 /* ── 레오와 마주 앉기 ── */
 #leo{background:#030708;overflow:hidden;cursor:pointer}
 #leo .cv,#leo .mem{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
@@ -199,12 +217,16 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
     <button class="o" id="lamp" aria-label="스탠드 불 켜고 끄기" style="left:128px;top:500px;width:190px;height:312px"></button><div id="warm"></div>
     <a class="o phone" href="#friends" id="wPhone" aria-label="친구들 보기" style="left:372px;top:606px;width:122px;height:206px"><span></span></a>
     <a class="o" href="#dream" id="wBox" aria-label="드림 상자 열기" style="left:560px;top:506px;width:300px;height:327px"></a>
+    <button class="o" id="wYue" aria-label="자물쇠 달린 사진첩"><svg viewBox="0 0 158 146" aria-hidden="true"><defs><linearGradient id="y1" x2="1" y2="1"><stop stop-color="#6b3d60"/><stop offset=".55" stop-color="#4a2742"/><stop offset="1" stop-color="#2a1526"/></linearGradient><linearGradient id="y2" x2="0" y2="1"><stop stop-color="#e9e4e6"/><stop offset="1" stop-color="#83767f"/></linearGradient></defs>
+      <g transform="rotate(-5 79 80)" stroke="#0b0609" stroke-width="2.4" stroke-linejoin="round"><path d="M20 128l8 9h112l4-9z" fill="#1d0f1a"/><path d="M22 122h122v10H26z" fill="#d8cfca"/><path d="M26 126h117M27 129h116" stroke="#8d8380" stroke-width="1"/><path d="M14 18q0-6 6-6h118q7 0 7 7v99q0 6-6 6H20q-6 0-6-6z" fill="url(#y1)"/><path d="M14 18q0-6 6-6h12v112H20q-6 0-6-6z" fill="#2a1526"/><path d="M42 24h92v88H42z" fill="none" stroke="#b88aac" stroke-width="1.4"/><path d="M88 38l5 23 23 5-23 5-5 23-5-23-23-5 23-5z" fill="#d9c0d1" stroke="none"/><path d="M34 14v108" stroke="#8a5a7e" stroke-width="1.3"/>
+      <path d="M128 60h24v14h-24z" fill="#2a1526"/><path class="hs" d="M135 66v-9a8 8 0 0 1 16 0v9" fill="none" stroke="#0b0609" stroke-width="7.5"/><path class="hs" d="M135 66v-9a8 8 0 0 1 16 0v9" fill="none" stroke="#cfc6cb" stroke-width="3.6"/><rect x="129" y="64" width="28" height="24" rx="4" fill="url(#y2)"/><path d="M143 71a3 3 0 0 1 1.6 5.6l1 5.4h-5.2l1-5.4A3 3 0 0 1 143 71z" fill="#1a0d17" stroke="none"/></g></svg></button>
     <div id="dark"></div>
         <a class="tag" href="#oc" style="left:112px;top:22px">자캐<small id="n1"></small></a>
     <a class="tag" href="#pair" style="left:656px;top:22px">자관<small id="n3"></small></a>
     <a class="tag" href="#friends" style="left:376px;top:842px">친구들</a>
     <a class="tag" href="#dream" style="left:648px;top:842px">드림<small id="n2"></small></a>
     <button class="tag" style="left:160px;top:842px;font-size:22px" id="lampT">불 켜기</button>
+    <button class="tag" id="tYue" style="left:868px;top:842px;font-size:24px">잠긴 사진첩</button>
     <a class="tag" href="#leo" style="left:1135px;top:842px">레오한테 말 걸기</a>
     <a class="tb" id="tb" href="#leo" aria-label="레오한테 말 걸기"><span></span></a>
   </div></div>
@@ -219,6 +241,9 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 
 <main class="view" id="friends" hidden><div class="hp"><img class="wp" src="ff470548aa.webp" alt=""><div class="scr"><div class="clk" id="clk"></div><p class="dt" id="dt"></p><div id="nts"></div><div class="apps" id="fr"></div>
   <a class="ad" href="https://defined.luv3r.me/" target="_blank" rel="noopener"><i>광고</i><img class="bt" src="9a5ff20968.webp" alt="락스 한 통"><span>잠깐, 유한이라고?<br><b class="lg">유한락스</b><br>유한 님과 아무 관계 없음 (아마도) · 마시지 마세요</span><img class="wd" src="df17a33d87.webp" alt="유한" loading="lazy"></a></div></div></main>
+
+<main class="view" id="yue" hidden><div class="yw"><header class="yh"><h1 id="yN"></h1><p class="wh" id="yW"></p><div class="dd" id="yD"></div><div id="yL"></div></header><div class="yg" id="yG"></div></div>
+  <div id="yv" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden><img id="yvI" alt=""><p id="yvT"></p><button id="yvX" aria-label="닫기">✕</button><button id="yvP" aria-label="이전 사진">←</button><button id="yvN" aria-label="다음 사진">→</button></div></main>
 
 <section class="view" id="one" role="dialog" aria-modal="true" aria-labelledby="oN" hidden>
   <button class="x" id="oX" aria-label="내려놓기">✕</button>
@@ -455,6 +480,22 @@ const DATA={
  ],
  "끝사진": "f8365794ac.webp",
  "끝말": "...벌써가요?\n...가지마요."
+},
+유에: {
+  이름: "유에", 소개: "이 사진첩은 자물쇠가 있어요. 보여 주는 사람, 몇 없어요.",
+  시작: "2026-12-26",   /* 사귄 날 (이날이 1일) */
+  링크: "",             /* 유에 링크를 여기에 넣으면 버튼이 생겨요 */
+  끝말: "…사진은 계속 늘어날 거예요. 자리 남겨 뒀어요.",
+  사진: [               /* img에 사진 파일 이름을 넣으면 '현상 중' 대신 사진이 나와요 */
+    { img: "", 말: "팔이 짧은 거 아니에요. 떨려서 그래요." },
+    { img: "", 말: "해파리 말고 저 좀 봐 줘요." },
+    { img: "", 말: "한 입만 달랬더니 다 먹었어요. …\u2060귀여우니까 봐줄게요." },
+    { img: "", 말: "팔 저린데 참았어요. 세 정거장 더 갔어요.", 가로: 1 },
+    { img: "", 말: "안 놓을 건데요." },
+    { img: "", 말: "제 후드티 어디 갔나 했더니." },
+    { img: "", 말: "깨우기 싫어서 한참 봤어요.", 가로: 1 },
+    { img: "", 말: "지워 달라니까 더 뽑아 왔어요." }
+  ]
 },
 친구: [
   { name:"리원", sub:"바로가기 ↗", url:"https://t.co/AdwBYfDa0K", img:"b7455d1f66.jpg" },
@@ -705,17 +746,35 @@ addEventListener('click',e=>{if(want&&!sr&&!e.target.closest('#bgm'))bgo()},true
 document.addEventListener('visibilitychange',()=>{if(sr&&want)document.hidden?bst():bgo()});bui();
 
 /* ── 주소에 따라 화면 바꾸기 ── */
-let at='';const PG={room:'room',leo:'leo',friends:'friends',oc:'lib',dream:'lib',pair:'lib'};
+/* ── 자물쇠 달린 사진첩 ── */
+const YU=D.유에,YP=YU.사진;let ask=0,yi=0;
+const yday=()=>{const [y,m,d]=YU.시작.split('-').map(Number),n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,d))/864e5)+1};
+const album=()=>{const n=yday(),[y,m,d]=YU.시작.split('-').map(Number),now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),ev=[];
+  for(let k=100;k<=Math.max(n,0)+100;k+=100)ev.push([k+'일',Date.UTC(y,m-1,d+k-1)]);for(let k=1;k<60;k++){const t=Date.UTC(y+k,m-1,d);if(t>=today){ev.push([k+'주년',t]);break}}
+  const nx=ev.filter(e=>e[1]>=today).sort((a,b)=>a[1]-b[1])[0],left=Math.round((nx[1]-today)/864e5),dt=new Date(nx[1]);
+  $('yN').textContent=YU.이름;$('yW').textContent=YU.소개;$('yD').innerHTML=`우리<b>${n}일째</b><small>${y}년 ${m}월 ${d}일부터<br>${left?`${nx[0]}까지 ${left}일 남았어요 (${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일)`:`오늘이 ${nx[0]}이에요. 저 안 잊었어요.`}</small>`;
+  $('yL').innerHTML=YU.링크?`<a class="yl" href="${esc(YU.링크)}" target="_blank" rel="noopener">유에 보러 가기</a>`:'';
+  $('yG').innerHTML=YP.map((p,i)=>{const a=`class="yp${p.가로?' w':''}${p.img?'':' no'}" style="--r:${[-1.2,.9,-.6,1.3,-.9,.7][i%6]}deg"`;return p.img?`<button ${a} data-i="${i}" aria-label="사진 크게 보기: ${esc(p.말)}"><i><img src="${esc(p.img)}" alt="" loading="lazy"></i><span>${esc(p.말)}</span></button>`:`<div ${a}><i>현상 중</i><span>${esc(p.말)}</span></div>`}).join('')+`<p class="ye">${esc(YU.끝말)}</p>`};
+const yopen=()=>{if(ask++){$('wYue').classList.add('op');say('…조금만 보고 줘요.');setTimeout(()=>{if(at==='room')location.hash='yue'},calm?0:620)}else{say('…그건 안 돼요. 제 거예요.');if(!calm)$('wYue').animate([0,-5,5,-4,3,0].map(x=>({transform:`translateX(${x}px) rotate(${x/3}deg)`})),{duration:430})}};
+$('wYue').onclick=$('tYue').onclick=yopen;
+const yshow=i=>{const have=YP.map((p,k)=>p.img?k:-1).filter(k=>k>=0);if(!have.length)return;yi=have.includes(i)?i:have[0];$('yvI').src=YP[yi].img;$('yvT').textContent=YP[yi].말;$('yv').hidden=false;$('yvP').hidden=$('yvN').hidden=have.length<2;$('yv').step=d=>yshow(have[(have.indexOf(yi)+d+have.length)%have.length])};
+const yshut=()=>{$('yv').hidden=true;$('yG').querySelector(`[data-i="${yi}"]`)?.focus({preventScroll:true})};
+$('yG').onclick=e=>{const b=e.target.closest('button');if(b){yshow(+b.dataset.i);$('yvX').focus({preventScroll:true})}};
+$('yvX').onclick=yshut;$('yvP').onclick=()=>$('yv').step(-1);$('yvN').onclick=()=>$('yv').step(1);$('yv').onclick=e=>{if(e.target===$('yv'))yshut()};
+let yx=null;$('yv').addEventListener('touchstart',e=>{yx=e.touches[0].clientX},{passive:true});$('yv').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-yx;if(yx!==null&&Math.abs(d)>45)$('yv').step(d<0?1:-1);yx=null});
+addEventListener('keydown',e=>{if($('yv').hidden)return;e.stopImmediatePropagation();if(e.key==='Escape')yshut();if(e.key==='ArrowRight')$('yv').step(1);if(e.key==='ArrowLeft')$('yv').step(-1);if(e.key==='Tab'){e.preventDefault();const f=[...$('yv').querySelectorAll('button:not([hidden])')];f[(f.indexOf(document.activeElement)+(e.shiftKey?-1:1)+f.length)%f.length].focus()}},true);
+
+let at='';const PG={room:'room',leo:'leo',friends:'friends',yue:'yue',oc:'lib',dream:'lib',pair:'lib'};
 const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k,n]=h.split('=');if(!PG[k]){k='room';n=null}let c=null;if(n&&LIB[k]){try{n=decodeURIComponent(n)}catch(e){}c=LIB[k].find(x=>x.name===n)}
-  const go=()=>{for(const v of['room','lib','leo','friends'])$(v).hidden=v!==PG[k];$('eye').hidden=true;$('home').hidden=k==='room'||!!c;$('bgm').hidden=!!c;
+  const go=()=>{for(const v of['room','lib','leo','friends','yue'])$(v).hidden=v!==PG[k];$('eye').hidden=true;$('home').hidden=k==='room'||!!c;$('bgm').hidden=!!c;
     if(LIB[k]&&(kind!==k||at!==k&&!LIB[at]||!$('grid').children.length)){if(kind!==k){chip='';$('q').value=''}kind=k;lw=$('lib').clientWidth;bmid();draw();if(!c)$('lib').scrollTop=0}
-    if(k==='room')tbs();if(k==='leo'&&at!=='leo'){LN[0][0]=mad?'…이제 왔어요?':D.레오.첫마디;li=0;type()}if(k==='friends'&&at!=='friends')phone();
+    if(k==='room')tbs();if(k==='leo'&&at!=='leo'){LN[0][0]=mad?'…이제 왔어요?':D.레오.첫마디;li=0;type()}if(k==='friends'&&at!=='friends')phone();if(k==='yue')album();else{$('yv').hidden=true;if(k==='room'){$('wYue').classList.remove('op');ask=0}}
     if(k!==at&&!LIB[k])$(PG[k]).scrollTop=0;
     if(c)show(c);else if(cur){cur=null;one.hidden=true;if(from?.isConnected)from.focus({preventScroll:true});from=null}
     if(k==='leo'&&mad){mad=false;mood(0);face(1)}
     if(k==='room'&&at!=='room'){if(mad&&!lit)setTimeout(()=>say('…재밌었어요? 걔네랑.'),1100);fit();const s=innerWidth<900?1240*K-innerWidth/2:0;room.scrollLeft=s;aim(innerWidth<900?innerWidth/2:innerWidth*.42,innerHeight*.45)}
     at=k};
-  const same=PG[at]===PG[k]&&at&&(k===at||c||cur),ob=!calm&&!busy&&at==='room'&&{oc:'wOc',pair:'wPair',dream:'wBox',friends:'wPhone',leo:'wLeo'}[k];
+  const same=PG[at]===PG[k]&&at&&(k===at||c||cur),ob=!calm&&!busy&&at==='room'&&{oc:'wOc',pair:'wPair',dream:'wBox',friends:'wPhone',leo:'wLeo',yue:'wYue'}[k];
   if(same)return go();if(!ob)return wink(go);
   const q=$(ob).getBoundingClientRect(),f=$('fit').getBoundingClientRect(),X=q.left+q.width/2,Y=q.top+q.height*(k==='leo'?.36:.5);$('fit').style.transformOrigin=(X-f.left)+'px '+(Y-f.top)+'px';
   $('fit').animate([{transform:'none'},{transform:`translate(${(innerWidth/2-X)*.55}px,${(innerHeight*.46-Y)*.55}px) scale(1.55)`}],{duration:430,easing:'cubic-bezier(.5,0,.7,.6)',fill:'forwards'}).finished.then(a=>wink(()=>{go();a.cancel()}))};
