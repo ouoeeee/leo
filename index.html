@@ -102,7 +102,7 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 #lib{background:#0f2426 url(wall.webp) center top/700px;padding:74px 0 120px;overflow-x:hidden}
 #lib[data-k=dream]{background:#2a231e url(wood.webp) center top/1100px}
 #lib[data-k=pair]{background-color:#76898d;background-blend-mode:multiply}
-#beam2{position:fixed;left:0;top:0;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;pointer-events:none;z-index:4;background:radial-gradient(circle,#0000 0 13vmax,#02060752 27vmax,#020607b8 46vmax,#020607e0 70vmax);will-change:transform}
+#beam2{position:fixed;left:0;top:0;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;pointer-events:none;z-index:4;background:radial-gradient(circle,#0000 0 24vmax,#02060726 44vmax,#0206075c 80vmax);will-change:transform}
 .in{width:min(100% - 24px,1380px);margin:0 auto}
 .memo{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:6px}
 .memo h1{font:600 36px/1 var(--fs);color:#f3f6f4;margin-right:4px;text-shadow:0 3px 10px #0009}
@@ -592,7 +592,8 @@ $('rnd').onclick=()=>{if(kind==='dream'){seed++;return draw()}if(list.length)ope
 $('grid').onclick=e=>{const b=e.target.closest('.ph');if(b)open1(list[+b.dataset.i])};
 let lw=0;new ResizeObserver(()=>{const w=$('lib').clientWidth;if(w&&Math.abs(w-lw)>30){lw=w;draw()}}).observe($('lib'));
 let bx=innerWidth/2,by=innerHeight*.45,cx_=bx,cy_=by,br_=0;const bmv=()=>{cx_+=(bx-cx_)*.14;cy_+=(by-cy_)*.14;$('beam2').style.transform=`translate3d(${cx_}px,${cy_}px,0)`;br_=Math.abs(bx-cx_)+Math.abs(by-cy_)>.6?requestAnimationFrame(bmv):0};
-$('lib').addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){bx=e.clientX;by=e.clientY;if(!br_)br_=requestAnimationFrame(bmv)}});bmv();
+$('lib').addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){bx=innerWidth/2+(e.clientX-innerWidth/2)*.5;by=innerHeight/2+(e.clientY-innerHeight/2)*.5;if(!br_)br_=requestAnimationFrame(bmv)}});bmv();
+const bmid=()=>{bx=innerWidth/2;by=innerHeight*.5;if(!br_)br_=requestAnimationFrame(bmv)};addEventListener('resize',bmid);
 
 /* ── 사진 집어 들기: 앞면은 그림, 뒷면은 프롬 ── */
 let cur=null,set=[],tab=0,from=null;const one=$('one'),url=c=>'#'+c.k+'='+encodeURIComponent(c.name);
@@ -653,7 +654,7 @@ document.addEventListener('visibilitychange',()=>{if(sr&&want)document.hidden?bs
 let at='';const PG={room:'room',leo:'leo',friends:'friends',oc:'lib',dream:'lib',pair:'lib'};
 const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k,n]=h.split('=');if(!PG[k]){k='room';n=null}let c=null;if(n&&LIB[k]){try{n=decodeURIComponent(n)}catch(e){}c=LIB[k].find(x=>x.name===n)}
   const go=()=>{for(const v of['room','lib','leo','friends'])$(v).hidden=v!==PG[k];$('eye').hidden=true;$('home').hidden=k==='room'||!!c;$('bgm').hidden=!!c;
-    if(LIB[k]&&(kind!==k||at!==k&&!LIB[at]||!$('grid').children.length)){if(kind!==k){chip='';$('q').value=''}kind=k;lw=$('lib').clientWidth;draw();if(!c)$('lib').scrollTop=0}
+    if(LIB[k]&&(kind!==k||at!==k&&!LIB[at]||!$('grid').children.length)){if(kind!==k){chip='';$('q').value=''}kind=k;lw=$('lib').clientWidth;bmid();draw();if(!c)$('lib').scrollTop=0}
     if(k==='room')tbs();if(k==='leo'&&at!=='leo'){LN[0][0]=mad?'…이제 왔어요?':D.레오.첫마디;li=0;type()}if(k==='friends'&&at!=='friends')phone();
     if(k!==at&&!LIB[k])$(PG[k]).scrollTop=0;
     if(c)show(c);else if(cur){cur=null;one.hidden=true;if(from?.isConnected)from.focus({preventScroll:true});from=null}
