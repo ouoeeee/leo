@@ -55,6 +55,11 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 .leo,.glow{transition:opacity .16s}.swap .leo,.swap .glow{opacity:0}.lit .glow{display:none}
 .sulk .leo,.sulk .glow{top:30px}.sulk .leo{z-index:1;-webkit-mask:linear-gradient(90deg,#0000,#000 11% 89%,#0000),linear-gradient(#0000,#000 7% 86%,#0000 89%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 11% 89%,#0000),linear-gradient(#0000,#000 7% 86%,#0000 89%);mask-composite:intersect}
 .sulk .glow{-webkit-mask:radial-gradient(225px 78px at 336px 408px,#000000a6 0,#0000008f 22%,#00000059 46%,#00000024 70%,#0000000a 86%,#0000);mask:radial-gradient(225px 78px at 336px 408px,#000000a6 0,#0000008f 22%,#00000059 46%,#00000024 70%,#0000000a 86%,#0000)}
+/* 레오는 책상보다 앞. 몸은 화면 아래로 이어지고, 어깨와 아래쪽은 그늘로 */
+.leo{z-index:1}.leo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050d0f 0 7%,#050d0fc7 17%,#050d0f4d 30%,#0000 42% 60%,#050d0f4d 73%,#050d0fc7 85%,#050d0f 94%),linear-gradient(#0000 56%,#050d0f70 74%,#050d0fdb 92%)}
+.shade{position:absolute;left:700px;top:-200px;width:1080px;height:1200px;pointer-events:none;background:linear-gradient(90deg,#0000,#050d0f73 14%,#050d0ff2 24% 80%,#050d0f73 89%,#0000)}
+.sulk .leo::after{background:linear-gradient(90deg,#050d0f 0 5%,#050d0fb8 14%,#0000 32% 70%,#050d0fb8 87%,#050d0f 95%),linear-gradient(#0000 70%,#050d0f8c 84%)}
+#scene:not(.lit) .leo::after{opacity:.7}#hint{padding:5px 12px;background:#05090ab8}#hint:empty{display:none}
 #lamp,#wPhone,#wBox{z-index:2}#dark{z-index:3}.glow{z-index:4}.tag{z-index:5}
 #warm{position:absolute;left:-60px;top:380px;width:760px;height:560px;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .35s;z-index:2;background:radial-gradient(26px 13px at 312px 231px,#fff,#ffe2a6 50%,#0000),radial-gradient(330px 260px at 330px 290px,#ffd58a70,#ffb95a26 50%,#0000 75%),radial-gradient(260px 34px at 350px 412px,#ffdf9d66,#0000)}.lit #warm{opacity:1}
 #wBox img{position:absolute;max-width:none;filter:drop-shadow(0 12px 9px #0009)}#wBox .fr{filter:none}
@@ -170,7 +175,8 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
             <path d="M60 96C240 146 440 70 640 118" fill="none" stroke="#7d8f86" stroke-width="2"/>
       <path d="M60 330C250 368 440 306 640 344" fill="none" stroke="#7d8f86" stroke-width="2"/>
     </svg>
-        <a class="o leo" id="wLeo" href="#leo" aria-label="레오 보기"><canvas class="live" width="832" height="1216"></canvas></a>
+        <div class="shade"></div>
+    <a class="o leo" id="wLeo" href="#leo" aria-label="레오 보기"><canvas class="live" width="832" height="1216"></canvas></a>
     <a class="o" href="#oc" id="wOc" aria-label="자캐 사진 보기" style="left:96px;top:74px;width:500px;height:440px"></a>
     <a class="o" href="#pair" id="wPair" aria-label="자관 사진 보기" style="left:630px;top:66px;width:320px;height:440px"></a>
     <img class="desk" src="room_d.webp" alt="">
