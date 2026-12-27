@@ -748,8 +748,9 @@ document.addEventListener('visibilitychange',()=>{if(sr&&want)document.hidden?bs
 /* ── 주소에 따라 화면 바꾸기 ── */
 /* ── 자물쇠 달린 사진첩 ── */
 const YU=D.유에,YP=YU.사진;let ask=0,yi=0;
-const yday=()=>{const [y,m,d]=YU.시작.split('-').map(Number),n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,d))/864e5)+1};
-const album=()=>{const n=yday(),[y,m,d]=YU.시작.split('-').map(Number),now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),ev=[];
+const ktoday=()=>{const n=new Date(Date.now()+324e5);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())}; /* 한국 시간 기준 오늘 */
+const yday=()=>{const [y,m,d]=YU.시작.split('-').map(Number),n=ktoday();return Math.round((n-Date.UTC(y,m-1,d))/864e5)+1};
+const album=()=>{const n=yday(),[y,m,d]=YU.시작.split('-').map(Number),today=ktoday(),ev=[];
   for(let k=100;k<=Math.max(n,0)+100;k+=100)ev.push([k+'일',Date.UTC(y,m-1,d+k-1)]);for(let k=1;k<60;k++){const t=Date.UTC(y+k,m-1,d);if(t>=today){ev.push([k+'주년',t]);break}}
   const nx=ev.filter(e=>e[1]>=today).sort((a,b)=>a[1]-b[1])[0],left=Math.round((nx[1]-today)/864e5),dt=new Date(nx[1]);
   $('yN').textContent=YU.이름;$('yW').textContent=YU.소개;$('yD').innerHTML=`우리<b>${n}일째</b><small>${y}년 ${m}월 ${d}일부터<br>${left?`${nx[0]}까지 ${left}일 남았어요 (${dt.getUTCMonth()+1}월 ${dt.getUTCDate()}일)`:`오늘이 ${nx[0]}이에요. 저 안 잊었어요.`}</small>`;
