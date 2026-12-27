@@ -162,9 +162,9 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 .yl{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 20px;background:#f3ebf0;color:#2a1526;font:600 17px var(--fs);text-decoration:none}.yl:hover{background:var(--pl)}
 #say{pointer-events:none}.yp span,.wh,.ye,#yv p{word-break:keep-all}
 .yg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px;grid-auto-flow:dense}
-.yp{position:relative;display:block;text-align:left;padding:10px 10px 0;background:#f4f0ee;color:#2a1a27;box-shadow:0 16px 30px #0009;transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}button.yp{cursor:pointer}button.yp:hover,button.yp:focus-visible{transform:rotate(0) translateY(-6px);z-index:2}
+.yp{position:relative;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:10px 10px 0;background:#f4f0ee;color:#2a1a27;box-shadow:0 16px 30px #0009;transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}button.yp{cursor:pointer}button.yp:hover,button.yp:focus-visible{transform:rotate(0) translateY(-6px);z-index:2}
 .yp.w{grid-column:span 2}.yp i{display:block;aspect-ratio:832/1216;overflow:hidden;background:#1c121b}.yp.w i{aspect-ratio:1690/1216}.yp img{width:100%;height:100%;object-fit:cover;display:block}
-.yp span{display:block;padding:12px 4px 16px;font:500 16px/1.5 var(--fs)}
+.yp i{flex:none;width:100%}.yp span{display:block;padding:12px 4px 16px;font:500 16px/1.5 var(--fs)}
 .yp.no i{display:grid;place-items:center;font:500 15px var(--fs);font-style:normal;color:#d9c3d2;background:linear-gradient(160deg,#4b2c46,#1b1019 62%,#352131);background-size:220% 220%;animation:dv 7s infinite alternate ease-in-out}@keyframes dv{to{background-position:100% 100%}}
 .ye{grid-column:1/-1;margin-top:26px;font:500 22px/1.7 var(--fs);color:#cbb3c4}
 #yv{position:fixed;inset:0;z-index:58;display:grid;grid-template-rows:1fr auto;justify-items:center;background:#0a060af2;padding:64px 12px 26px;touch-action:pan-y}#yv img{align-self:center;max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;border:8px solid #f4f0ee;border-bottom-width:26px;box-shadow:0 30px 70px #000}#yv p{max-width:36em;padding:18px 58px 0;min-height:76px;text-align:center;font:500 20px/1.6 var(--fs)}
@@ -487,14 +487,14 @@ const DATA={
   링크: "",             /* 유에 링크를 여기에 넣으면 버튼이 생겨요 */
   끝말: "…사진은 계속 늘어날 거예요. 자리 남겨 뒀어요.",
   사진: [               /* img에 사진 파일 이름을 넣으면 '현상 중' 대신 사진이 나와요 */
-    { img: "", 말: "팔이 짧은 거 아니에요. 떨려서 그래요." },
-    { img: "", 말: "해파리 말고 저 좀 봐 줘요." },
-    { img: "", 말: "한 입만 달랬더니 다 먹었어요. …\u2060귀여우니까 봐줄게요." },
-    { img: "", 말: "팔 저린데 참았어요. 세 정거장 더 갔어요.", 가로: 1 },
-    { img: "", 말: "안 놓을 건데요." },
-    { img: "", 말: "제 후드티 어디 갔나 했더니." },
-    { img: "", 말: "깨우기 싫어서 한참 봤어요.", 가로: 1 },
-    { img: "", 말: "지워 달라니까 더 뽑아 왔어요." }
+    { img: "yue_selfie.webp", 말: "팔이 짧은 거 아니에요. 떨려서 그래요.", 가로: 1 },
+    { img: "yue_mirror.webp", 말: "안 놓을 건데요." },
+    { img: "yue_aqua.webp", 말: "해파리 말고 저 좀 봐 줘요." },
+    { img: "yue_crepe.webp", 말: "한 입만 달랬더니 다 먹었어요. …\u2060귀여우니까 봐줄게요." },
+    { img: "yue_sleep.webp", 말: "깨우기 싫어서 한참 봤어요." },
+    { img: "yue_booth.webp", 말: "지워 달라니까 더 뽑아 왔어요." },
+    { img: "yue_hood.webp", 말: "제 후드티 어디 갔나 했더니." },
+    { img: "", 말: "팔 저린데 참았어요. 세 정거장 더 갔어요." }
   ]
 },
 친구: [
@@ -758,8 +758,8 @@ const album=()=>{const n=yday(),[y,m,d]=YU.시작.split('-').map(Number),today=k
   $('yG').innerHTML=YP.map((p,i)=>{const a=`class="yp${p.가로?' w':''}${p.img?'':' no'}" style="--r:${[-1.2,.9,-.6,1.3,-.9,.7][i%6]}deg"`;return p.img?`<button ${a} data-i="${i}" aria-label="사진 크게 보기: ${esc(p.말)}"><i><img src="${esc(p.img)}" alt="" loading="lazy"></i><span>${esc(p.말)}</span></button>`:`<div ${a}><i>현상 중</i><span>${esc(p.말)}</span></div>`}).join('')+`<p class="ye">${esc(YU.끝말)}</p>`};
 const yopen=()=>{if(ask++){$('wYue').classList.add('op');say('…조금만 보고 줘요.');setTimeout(()=>{if(at==='room')location.hash='yue'},calm?0:620)}else{say('…그건 안 돼요. 제 거예요.');if(!calm)$('wYue').animate([0,-5,5,-4,3,0].map(x=>({transform:`translateX(${x}px) rotate(${x/3}deg)`})),{duration:430})}};
 $('wYue').onclick=$('tYue').onclick=yopen;
-const yshow=i=>{const have=YP.map((p,k)=>p.img?k:-1).filter(k=>k>=0);if(!have.length)return;yi=have.includes(i)?i:have[0];$('yvI').src=YP[yi].img;$('yvT').textContent=YP[yi].말;$('yv').hidden=false;$('yvP').hidden=$('yvN').hidden=have.length<2;$('yv').step=d=>yshow(have[(have.indexOf(yi)+d+have.length)%have.length])};
-const yshut=()=>{$('yv').hidden=true;$('yG').querySelector(`[data-i="${yi}"]`)?.focus({preventScroll:true})};
+const yshow=i=>{const have=YP.map((p,k)=>p.img?k:-1).filter(k=>k>=0);if(!have.length)return;yi=have.includes(i)?i:have[0];$('yvI').src=YP[yi].img;$('yvT').textContent=YP[yi].말;$('yv').hidden=false;$('home').hidden=$('bgm').hidden=true;$('yvP').hidden=$('yvN').hidden=have.length<2;$('yv').step=d=>yshow(have[(have.indexOf(yi)+d+have.length)%have.length])};
+const yshut=()=>{$('yv').hidden=true;$('home').hidden=$('bgm').hidden=false;$('yG').querySelector(`[data-i="${yi}"]`)?.focus({preventScroll:true})};
 $('yG').onclick=e=>{const b=e.target.closest('button');if(b){yshow(+b.dataset.i);$('yvX').focus({preventScroll:true})}};
 $('yvX').onclick=yshut;$('yvP').onclick=()=>$('yv').step(-1);$('yvN').onclick=()=>$('yv').step(1);$('yv').onclick=e=>{if(e.target===$('yv'))yshut()};
 let yx=null;$('yv').addEventListener('touchstart',e=>{yx=e.touches[0].clientX},{passive:true});$('yv').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-yx;if(yx!==null&&Math.abs(d)>45)$('yv').step(d<0?1:-1);yx=null});
