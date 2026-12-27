@@ -668,6 +668,92 @@
   .end > img{opacity:.32; filter:none}
   .off .zm{font-style:normal; font-weight:400; font-size:.78em; opacity:.5; letter-spacing:0; margin-left:2px}
   .ch b .only{font-style:normal; font-family:var(--f-bill); font-weight:400; font-size:10px; letter-spacing:.08em; opacity:.55; letter-spacing:0; vertical-align:middle}
+  /* ===== PC 화면 (가로 820px 이상) =====  폰 화면은 위쪽 그대로 */
+  .iq-g,.iq-t{display:contents}
+  .deco2{display:none}
+  @media (min-width:820px){
+    .frame{width:100vw; height:100dvh; max-height:none; border-radius:0; box-shadow:none}
+    .page{scrollbar-width:thin; scrollbar-color:#ff8fab88 transparent}
+    .page::-webkit-scrollbar{display:block; width:8px} .page::-webkit-scrollbar-thumb{background:#ff8fab88; border-radius:8px}
+
+    /* 위쪽 메뉴: 항상 펼쳐진 가로 메뉴 */
+    .nav,.nav.first{height:72px; padding:0 40px; background:#ffe3ece6; backdrop-filter:blur(10px)}
+    .nav.solid::before{content:"LEO"; font-family:"Oswald",sans-serif; font-size:24px; letter-spacing:.24em; color:var(--red)}
+    .menu-btn,.menu .close{display:none}
+    .menu{inset:0 0 auto auto; height:72px; padding:0 32px; flex-direction:row; justify-content:flex-end; align-items:center; gap:clamp(0px,.5vw,8px); background:none; backdrop-filter:none; opacity:1; pointer-events:auto}
+    .menu button.item{min-height:38px; align-items:center; padding:0 clamp(8px,1vw,16px); border:0; border-radius:999px; opacity:1; transform:none; transition:background .25s, color .25s}
+    .menu .item b{font-size:clamp(11px,1vw,14px); letter-spacing:.06em; white-space:nowrap}
+    .menu .item span{display:none}
+    .menu button.item:hover{background:#ffffffb0}
+    .menu button.item.cur{background:var(--red); color:#fff}
+
+    /* 반짝이: 양옆에 하나씩 */
+    .deco,.deco2{display:block; width:min(34vw,460px); right:auto; -webkit-mask:linear-gradient(90deg,#000 55%,#0000); mask:linear-gradient(90deg,#000 55%,#0000)}
+    .deco2{left:auto; right:0; transform:scaleX(-1)}
+
+    /* 표지: 왼쪽 제목, 오른쪽 그림 */
+    .kv::before,.kv-shade{display:none}
+    .kv > img{top:0; left:auto; right:0; width:58%; height:100%; object-fit:cover; animation:kvIn2 2.4s cubic-bezier(.2,.7,.2,1) both; -webkit-mask:linear-gradient(90deg,#0000,#000 34%); mask:linear-gradient(90deg,#0000,#000 34%)}
+    .kv-title{top:50%; left:9vw; transform:translateY(-62%)}
+    .kv-title h1,#kvTitle.single{font-size:clamp(110px,15vw,240px); letter-spacing:.1em; color:var(--red); text-shadow:0 10px 40px #fff}
+    .catch{top:calc(50% + clamp(70px,9vw,140px)); right:auto; left:calc(9vw + 8px); align-items:flex-start; text-align:left}
+    .catch .ko{font-family:var(--f-title); font-size:22px; color:var(--wh); text-shadow:none}
+    .catch::before{background:var(--red); width:36px}
+    .kv-bottom{right:auto; left:9vw; padding:0 0 120px 8px}
+    .credit{border:0; padding:0; align-items:flex-start}
+    .star{padding:0}
+
+    /* 공통 여백 · 제목 */
+    .sec{padding:124px max(48px,calc((100% - 1160px)/2)) 130px}
+    .sh{margin-bottom:40px}
+    .sh b{font-size:60px} .sh span{font-size:14px; margin-top:12px} .sh p{font-size:15px}
+
+    /* 소개: 사진과 대사를 좌우로 번갈아 */
+    .official{grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+    .official .off:last-child:nth-child(odd){grid-column:auto}
+    #introLinks{margin-bottom:52px}
+    .intro-q{gap:56px}
+    .iq-g{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:56px; align-items:center}
+    .iq-g:nth-child(even) > .intro-pic{order:2}
+    .iq-t{display:flex; flex-direction:column; gap:32px}
+    .intro-q .intro-pic{margin:0}
+    .q .ja{font-size:23px}
+
+    /* 부부 */
+    .wed-hero{width:min(100%,460px); margin:0 auto}
+    .wed-owners{max-width:720px; margin:0 auto; padding:34px 0} .wed-owners b{font-size:36px} .wed-owners span{font-size:12px}
+    #wedStills{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; margin-top:26px} #wedStills .wed-still{margin:0} #wedStills:empty{display:none}
+
+    /* 카드 */
+    .chars{grid-template-columns:repeat(auto-fill,minmax(204px,1fr)); gap:22px}
+    #couples{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+    .ch{transition:transform .35s} .ch:hover{transform:translateY(-6px)}
+
+    /* 스토리 */
+    .webtoon-sec .sh{padding:0} .webtoon{width:min(100%,560px); margin:18px auto 0; background:none}
+    .webtoon .wt-empty{font-size:17px; padding:90px 20px}
+
+    /* 스페셜 땡스 */
+    .thanks{grid-template-columns:repeat(6,minmax(0,1fr)); gap:26px 24px}
+    .tk b{font-size:17px} .tk span{font-size:11.5px}
+    .rax{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:14px 28px; align-items:center; margin-top:52px; padding:28px}
+    .rax-pic{grid-column:2; grid-row:1 / span 2} .rax-cap{grid-column:1}
+    .rax-bottle{flex-basis:120px}
+
+    /* 프롬프트 창 */
+    .sheet{left:50%; right:auto; width:min(720px,92vw); margin-left:calc(min(720px,92vw) / -2)}
+    .sheet:not(.on){box-shadow:none}
+    .sh-pre pre{font-size:13px}
+
+    /* 마무리 */
+    .end .ja{font-size:28px}
+    .end > img{inset:0 auto 0 50%; width:min(62vw,900px); margin-left:calc(min(62vw,900px) / -2); -webkit-mask:linear-gradient(90deg,#0000,#000 28% 72%,#0000); mask:linear-gradient(90deg,#0000,#000 28% 72%,#0000)}
+
+    /* 아래 넘김 */
+    .pager{padding:14px 40px 24px; gap:12px; justify-content:space-between}
+    .pg-label{flex:0 1 300px} .pager button{width:52px; height:52px; font-size:18px; transition:background .25s,color .25s}
+    #pgPrev{margin-left:auto} .pager button:hover:not(:disabled){background:var(--red); color:#fff}
+  }
 </style>
 </head>
 <body>
@@ -686,7 +772,7 @@
     <button class="item" type="button" data-to="dream"><b>DREAM</b><span>드림 · 프롬프트</span></button>
     <button class="item" type="button" data-to="couple"><b>COUPLE</b><span>커플 · 프롬프트</span></button>
     <button class="item" type="button" data-to="story"><b>STORY</b><span>스토리 · 웹툰</span></button>
-    <button class="item" type="button" data-to="thanks"><b>SPECIAL THANKS</b><span>아내</span></button>
+    <button class="item" type="button" data-to="thanks"><b>SPECIAL THANKS</b><span>고마운 분들</span></button>
   </nav>
 
   <main class="app" id="app">
@@ -937,9 +1023,12 @@ const CONFIG = {
   if(!reduce && C.lines.length>1) setInterval(()=>{ sl.classList.add('swap'); setTimeout(()=>{ ki=(ki+1)%C.lines.length; setSl(ki); sl.classList.remove('swap'); },450); },4000);
 
   /* 소개 */
-  $('#introBody').innerHTML=(C.intro||[]).map(x=>Array.isArray(x)
+  const iq=x=>Array.isArray(x)
     ? `<p class="q${x[2]==='r'?' r':''} rv"><span class="ja" lang="ja">${esc(x[0]).replace(/\n/g,'<br>').replace(/……/g,'<span class="dots">……</span>')}</span><span class="ko">${esc(x[1])}</span></p>`
-    : `<figure class="intro-pic rv"><img src="${esc(x.img)}" alt="" loading="lazy" style="object-position:${esc(x.pos||'50% 30%')}"></figure>`).join('');
+    : `<figure class="intro-pic rv"><img src="${esc(x.img)}" alt="" loading="lazy" style="object-position:${esc(x.pos||'50% 30%')}"></figure>`;
+  /* 사진 한 장 + 뒤따르는 대사를 한 묶음으로 (PC에서 좌우 배치) */
+  const iqG=[]; (C.intro||[]).forEach(x=>{ if(!Array.isArray(x)||!iqG.length) iqG.push({p:'',t:''}); const g=iqG[iqG.length-1]; if(Array.isArray(x)) g.t+=iq(x); else g.p=iq(x); });
+  $('#introBody').innerHTML=iqG.map(g=>`<div class="iq-g">${g.p}<div class="iq-t">${g.t}</div></div>`).join('');
 
   /* 부부 */
   txt('#wedSub',C.wedSub);
@@ -1048,9 +1137,11 @@ const CONFIG = {
   const pgDots=$('#pgDots'), pgName=$('#pgName'), pgPrev=$('#pgPrev'), pgNext=$('#pgNext'), nav=$('#nav');
   pgDots.innerHTML=pages.map(()=>'<i></i>').join('');
   const dots=[...pgDots.children]; let cur=-1;
+  const dk=$('#deco').cloneNode(true); dk.removeAttribute('id'); dk.classList.add('deco2'); $('#deco').after(dk);
+  addEventListener('resize',()=>{ clearTimeout(pT); app.scrollTo({left:Math.max(0,cur)*app.clientWidth,behavior:'instant'}); });
   const cIdx=()=>Math.round(app.scrollLeft/app.clientWidth);
   const paint=i=>{ if(i===cur) return; cur=i; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); pgName.innerHTML=`<span>${String(i+1).padStart(2,'0')}</span>${names[i]}`; pgPrev.disabled=i===0; pgNext.disabled=i===pages.length-1;
-    nav.classList.toggle('solid',i!==0); nav.classList.toggle('first',i===0); pgNext.classList.toggle('hint',i===0); document.querySelectorAll('#deco .dc').forEach((d,k)=>d.classList.toggle('on',k===i%5));
+    nav.classList.toggle('solid',i!==0); nav.classList.toggle('first',i===0); pgNext.classList.toggle('hint',i===0); document.querySelectorAll('.deco .dc').forEach((d,k)=>d.classList.toggle('on',k%5===i%5)); $$('#menu .item').forEach(b=>b.classList.toggle('cur',b.dataset.to===pages[i].id));
     try{ history.replaceState(null,'',i?'#'+pages[i].id:location.pathname+location.search); }catch(err){} };
   const goPage=i=>{ i=Math.max(0,Math.min(pages.length-1,i)); app.scrollTo({left:i*app.clientWidth, behavior:reduce?'auto':'smooth'}); paint(i); };
   let pT; app.addEventListener('scroll',()=>{ clearTimeout(pT); pT=setTimeout(()=>paint(cIdx()),80); },{passive:true});
