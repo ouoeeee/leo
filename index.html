@@ -33,16 +33,13 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 #eye .lid{position:absolute;inset:0;clip-path:ellipse(80vw 0px at 50% 44%);animation:wake 3.4s .5s cubic-bezier(.6,0,.2,1) forwards}
 #eye img{--w:clamp(860px,112vw,1700px);position:absolute;width:var(--w);max-width:none;left:calc(50% - var(--w)*.505);top:calc(44% - var(--w)*.5324)}
 #eye .lid::after{content:"";position:absolute;inset:0;background:radial-gradient(70vw 26vh at 50% 44%,#0000 45%,#000d)}
-@keyframes wake{0%{clip-path:ellipse(80vw 0px at 50% 44%)}22%{clip-path:ellipse(80vw 5vh at 50% 44%)}34%{clip-path:ellipse(80vw 0px at 50% 44%)}46%{clip-path:ellipse(80vw 0px at 50% 44%)}100%{clip-path:ellipse(80vw 21vh at 50% 44%)}}
+@keyframes wake{0%,30%,54%{clip-path:ellipse(80vw 0px at 50% 44%)}17%{clip-path:ellipse(80vw 9vh at 50% 44%)}42%{clip-path:ellipse(80vw 13vh at 50% 44%)}100%{clip-path:ellipse(80vw 21vh at 50% 44%)}}
 #eye p{position:absolute;left:0;right:0;top:73%;font:400 clamp(22px,3vw,34px)/1.5 var(--fs);opacity:0;animation:fade 1s 3.4s forwards}
 #eye small{position:absolute;left:0;right:0;bottom:9%;font-size:15px;color:var(--dim);opacity:0;animation:fade 1s 4.1s forwards}
 @keyframes fade{to{opacity:1}}
 
-/* ── 흉터처럼 찢어지는 전환 ── */
-#tear{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden}
-#tear.on{visibility:visible;pointer-events:auto}
-#tear i{position:absolute;inset:0;background:#000}
-#tear svg{position:absolute;inset:0;width:100%;height:100%}
+/* ── 눈 깜빡 → 사각별 반짝 → 별 모양으로 열림 ── */
+#wink{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none;visibility:hidden}#wink.on{visibility:visible;pointer-events:auto}
 
 /* ── 방 ── */
 #room{overflow:auto hidden;scrollbar-width:none;background:#000}#room::-webkit-scrollbar{display:none}
@@ -236,7 +233,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 <div id="peek" aria-hidden="true" hidden><img src="f0f02723c6.webp" alt=""></div>
 <div id="say" role="status"></div>
 <nav id="nav" aria-label="메뉴" hidden><a class="brand" href="#room">Leo</a><a href="#room">방</a><a href="#leo">레오</a><a href="#oc">자캐</a><a href="#dream">드림</a><a href="#pair">자관</a><a href="#friends">친구들</a></nav>
-<div id="tear" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon fill="#c4434b"/></svg></div>
+<svg id="wink" aria-hidden="true"><defs><radialGradient id="wg"><stop stop-color="#fff"/><stop offset=".25" stop-color="#d9f6f4" stop-opacity=".55"/><stop offset="1" stop-color="#6fd6cf" stop-opacity="0"/></radialGradient></defs><path id="wk" fill-rule="evenodd"/><path id="we" fill="none" stroke="#eafcfb"/><circle id="wh" fill="url(#wg)"/><path id="wr" fill="#fff"/><path id="ws" fill="#fff"/></svg>
 
 <script>
 /* ════════════════════════════════════════════════════
@@ -456,16 +453,20 @@ let idle;const wake=()=>{clearTimeout(idle);idle=setTimeout(()=>{if($('eye').hid
 for(const e of['pointerdown','keydown','wheel','touchmove'])addEventListener(e,wake,{passive:true});wake();
 document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'…벌써 가요?':'LEO'});
 
-/* ── 찢어지는 전환 ── */
-const J=[[57,0],[54,13],[56.5,21],[51,38],[53,47],[48,61],[50,70],[45,86],[44,100]],tear=$('tear'),[hl,hr]=tear.querySelectorAll('i'),sc=tear.querySelector('polygon');
-hl.style.clipPath=`polygon(0 0,${J.map(p=>p[0]+.1+'% '+p[1]+'%')},0 100%)`;hr.style.clipPath=`polygon(100% 0,${J.map(p=>p[0]+'% '+p[1]+'%')},100% 100%)`;
-sc.setAttribute('points',[...J.map(p=>[p[0]-.5*Math.sin(p[1]/100*3.14),p[1]]),...J.slice().reverse().map(p=>[p[0]+.7*Math.sin(p[1]/100*3.14),p[1]])].join(' '));
-let busy=0;const rip=async fn=>{if(calm||busy)return fn();busy=1;try{tear.classList.add('on');hl.style.opacity=hr.style.opacity=0;
-  await sc.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:170,easing:'ease-in',fill:'forwards'}).finished;
-  hl.style.opacity=hr.style.opacity=1;fn();await new Promise(r=>setTimeout(r,90));const o={duration:560,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};
-  sc.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});
-  await Promise.all([hl.animate([{transform:'none'},{transform:'translateX(-62%) rotate(-5deg)'}],o).finished,hr.animate([{transform:'none'},{transform:'translateX(62%) rotate(-5deg)'}],o).finished])}
-  finally{tear.classList.remove('on');for(const e of[hl,hr,sc])e.getAnimations().forEach(a=>a.cancel());busy=0}};
+/* ── 깜빡깜빡, 별 피슝 전환 ── */
+const starD=(x,y,a,b,c=.09)=>`M${x} ${y-b}Q${x+a*c} ${y-b*c} ${x+a} ${y}Q${x+a*c} ${y+b*c} ${x} ${y+b}Q${x-a*c} ${y+b*c} ${x-a} ${y}Q${x-a*c} ${y-b*c} ${x} ${y-b}Z`;
+const run=(ms,f,e=t=>t)=>new Promise(ok=>{const t0=performance.now();const k=n=>{const t=Math.min(1,Math.max(0,(n-t0)/ms));f(e(t));t<1?requestAnimationFrame(k):ok()};requestAnimationFrame(k)});
+const eio=t=>t<.5?2*t*t:1-(2-2*t)**2/2,ein=t=>t*t*t,eo=t=>1-(1-t)**3;
+let busy=0;const wink=async(fn,o={})=>{if(calm||busy)return fn();busy=1;const W=innerWidth,H=innerHeight,S=o.slow||1,cx=o.x??W/2,cy=o.y??H*.46,ly0=o.ly??H/2,A=(k,v)=>$(k).setAttribute('d',v),box=`M0 0H${W}V${H}H0Z`;
+  const lid=r=>A('wk',box+(r>.5?`M${-W*.3} ${ly0}A${W*.8} ${r} 0 0 1 ${W*1.3} ${ly0}A${W*.8} ${r} 0 0 1 ${-W*.3} ${ly0}Z`:''));
+  const glint=(q,op)=>{const m=Math.min(W,H);A('ws',starD(cx,cy,m*.13*q,m*.2*q));A('wr',starD(cx,cy,W*.75*q*q,m*.012*q,.02));$('wh').setAttribute('cx',cx);$('wh').setAttribute('cy',cy);$('wh').setAttribute('r',m*.75*q);for(const k of['ws','wr','wh'])$(k).style.opacity=op};
+  try{glint(0,0);A('we','');const R=o.r??H*.95,h=o.r??H*.5;lid(R);$('wink').classList.add('on');
+    await run(120*S,t=>lid(R*(1-t)),eio);await run(95*S,t=>lid(h*.6*t),eio);await run(85*S,t=>lid(h*.6*(1-t)),eio);
+    fn();await run(60*S,()=>{});
+    await run(150*S,t=>glint(t,1),eo);
+    const M=Math.max(W,H)*2.1+Math.hypot(cx-W/2,cy-H/2)*2.4;
+    await run(520,t=>{const q=ein(t)*.86+t*.14,r=q*M;A('wk',box+starD(cx,cy,r*.86,r,.14));A('we',starD(cx,cy,r*.86,r,.14));$('we').setAttribute('stroke-width',2+q*26);$('we').style.opacity=1-t;const f=Math.max(0,1-t*2.1);glint(1+t*.5,f)});
+  }finally{$('wink').classList.remove('on');busy=0}};
 
 /* ── 방 ── */
 const room=$('room'),scene=$('scene'),dark=$('dark');let K=1,lit=false,lx=1240,ly=380,tx=lx,ty=ly,raf=0;
@@ -545,9 +546,9 @@ const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k
     for(const a of $('nav').children)a.classList.toggle('on',a.hash==='#'+k&&!a.classList.contains('brand'));
     if(k==='room'&&at!=='room'){fit();const s=innerWidth<900?1240*K-innerWidth/2:0;room.scrollLeft=s;aim(innerWidth<900?innerWidth/2:innerWidth*.42,innerHeight*.45)}
     at=k};
-  const same=PG[at]===PG[k]&&at;same?go():rip(go)};
+  const same=PG[at]===PG[k]&&at;same?go():wink(go)};
 addEventListener('hashchange',route);
-if(PG[location.hash.slice(1).split('=')[0]])route();else $('eye').onclick=()=>{$('eye').onclick=null;rip(()=>{history.replaceState(null,'','#room');const c=calm;route0()})};
+if(PG[location.hash.slice(1).split('=')[0]])route();else $('eye').onclick=()=>{$('eye').onclick=null;const w=$('eye').querySelector('img').clientWidth;$('eye').querySelector('p').style.visibility=$('eye').querySelector('small').style.visibility='hidden';wink(()=>{history.replaceState(null,'','#room');route0()},{slow:1.5,x:innerWidth/2+w*.1104,y:innerHeight*.44+w*.0109,ly:innerHeight*.44,r:innerHeight*.215})};
 const route0=()=>{busy=1;route();setTimeout(()=>say('…왔으면 보고 가요.'),900)};
 $('eye').focus({preventScroll:true});
 }</script>
