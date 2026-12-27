@@ -124,28 +124,34 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 #none{position:relative;z-index:5;padding:90px 0;text-align:center;font:600 22px/1.4 var(--fs)}
 
 /* ── 사진 한 장 집어 들기 ── */
-#one{z-index:55;background:#030708e8;backdrop-filter:blur(9px);overflow:hidden;display:grid;grid-template-rows:1fr auto auto;justify-items:center}
-#one .x{position:fixed;z-index:3;right:12px;top:12px;width:48px;height:48px;font-size:20px;background:#000a;border-radius:50%}
-#pic{position:relative;align-self:center;height:min(66vh,128vw);height:min(66dvh,128vw);aspect-ratio:.655;perspective:1700px;touch-action:pan-y;margin-top:56px}
-#card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.1,.2,1.15)}#card.back{transform:rotateY(180deg)}
-.sd{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(155deg,#f6f5ee,#d6dad4);color:#1b2426;box-shadow:0 30px 60px #000c}
-.ft{padding:14px 14px 0;cursor:pointer;display:block;width:100%;text-align:center}.ft span{display:block;height:calc(100% - 66px);overflow:hidden;background:#16282b}.ft img{width:100%;height:100%;object-fit:cover}
-.ft b{display:block;font:600 24px/62px var(--fs);white-space:nowrap}
-.bk{transform:rotateY(180deg);padding:20px 20px 16px;display:flex;flex-direction:column;background:repeating-linear-gradient(#0000 0 27px,#20333616 27px 28px),linear-gradient(200deg,#eeece1,#d3d4ca)}
-.bk h2{font:600 29px/1 var(--fs)}.bk p{font:600 16px/1.15 var(--fs);color:#4c595b}
-.bk p{margin-top:9px}.pt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}.pt button{min-height:38px;padding:0 13px;font:500 14px var(--fb);box-shadow:inset 0 0 0 1.5px #2b3a3d66}.pt button[aria-pressed=true]{background:#1d2a2d;color:#fff}
-.bk pre{flex:1;overflow-y:auto;white-space:pre-wrap;word-break:break-word;font:400 13.5px/1.75 var(--fq);color:#263235;user-select:text;overscroll-behavior:contain;scrollbar-width:thin}
-.act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px 12px 10px}
-.rel{display:contents}.rel button{display:flex;align-items:center;gap:8px;padding-left:5px}.rel img{width:28px;height:34px;object-fit:cover}
-.ar{position:absolute;z-index:2;top:50%;width:50px;height:76px;margin-top:-38px;font-size:26px;color:#fff;text-shadow:0 2px 8px #000}#prev{right:100%}#next{left:100%}
-@media(max-width:899px){#card.back~.ar{display:none}.ar{background:#0009;height:60px;width:42px;margin-top:-30px}#prev{right:auto;left:-14px}#next{left:auto;right:-14px}}
+#one{z-index:55;background:#030708ee;backdrop-filter:blur(9px);overflow:hidden;display:flex;flex-direction:column}
+#one .x{position:fixed;z-index:6;right:12px;top:12px;width:48px;height:48px;font-size:20px;background:#000a;border-radius:50%}
+#duo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#stage{position:relative;display:grid;place-items:center;touch-action:pan-y;min-width:0}
+#pic{position:relative;height:min(74vh,48vw);height:min(74dvh,48vw);aspect-ratio:.655}
+#card{position:absolute;inset:0;padding:14px 14px 0;background:linear-gradient(155deg,#f6f5ee,#d6dad4);color:#1b2426;box-shadow:0 30px 60px #000c;text-align:center;transform:rotate(-1.6deg)}
+#card span{display:block;height:calc(100% - 66px);overflow:hidden;background:#16282b}#card img{width:100%;height:100%;object-fit:cover}
+#card b{display:block;font:600 24px/62px var(--fs);white-space:nowrap}
 /* 치비 스티커: 사진 둘레에 톡톡 붙음 */
-#stk button{position:absolute;z-index:2;width:46%;aspect-ratio:1;transform:rotate(var(--r));cursor:pointer}#stk img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px #0009);pointer-events:none}
-#stk button:nth-child(1){--r:-9deg;left:-68%;top:4%}#stk button:nth-child(2){--r:8deg;right:-70%;top:14%}#stk button:nth-child(3){--r:7deg;left:-74%;bottom:2%}#stk button:nth-child(4){--r:-7deg;right:-66%;bottom:0}
-#card.back~#stk{opacity:.35;pointer-events:none}#stk{transition:opacity .3s}
-@media(max-width:899px){#stk button{width:34%}#stk button:nth-child(1){left:-13%;top:-9%}#stk button:nth-child(2){right:-13%;top:62%}#stk button:nth-child(3){left:-13%;bottom:4%}#stk button:nth-child(4){right:-12%;top:-8%}#card.back~#stk{opacity:0}}
-#strip{display:flex;gap:7px;max-width:100%;overflow-x:auto;padding:10px 14px 16px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#stk button{position:absolute;z-index:2;width:50%;aspect-ratio:1;transform:rotate(var(--r));cursor:pointer}#stk img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px #0008);pointer-events:none}
+#stk button:nth-child(1){--r:-8deg;left:-41%;top:1%}#stk button:nth-child(2){--r:7deg;right:-42%;top:34%}#stk button:nth-child(3){--r:6deg;left:-38%;bottom:-3%}#stk button:nth-child(4){--r:-6deg;right:-38%;bottom:-3%}
+#dn{display:none}
+/* 옆(폰은 아래)에 붙는 프롬 쪽지 */
+#info{min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5d7378 #0000;padding:84px max(5vw,30px) 26px 10px}
+#info h2{font:600 clamp(32px,3vw,46px)/1.1 var(--fs);color:#f1f4f2}#info>p{margin-top:10px;font:500 17px/1.3 var(--fs);color:#a9bdc2}
+.rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.rel:empty{display:none}.rel button{display:flex;align-items:center;gap:8px;padding-left:5px}.rel img{width:28px;height:34px;object-fit:cover}
+.pmt{margin-top:22px;padding:16px 20px 20px;color:#1b2426;background:repeating-linear-gradient(#0000 0 27px,#20333614 27px 28px),linear-gradient(200deg,#eeece1,#d3d4ca);box-shadow:0 14px 30px #0008}
+.pmt header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.pmt h3{font:600 21px/1.2 var(--fs)}
+.pmt button{min-height:44px;padding:0 16px;font:600 15px var(--fb);background:#1d2a2d;color:#fff}.pmt button:hover{background:#b8414a}
+.pmt pre{white-space:pre-wrap;word-break:break-word;font:400 14px/1.75 var(--fq);color:#263235;user-select:text}
+.nv{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px}.ar{flex:none;width:48px;height:56px;font-size:24px;color:#fff}
+#strip{display:flex;gap:7px;min-width:0;overflow-x:auto;padding:12px 6px 8px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
 #strip button{flex:none;width:42px;height:56px;padding:3px 3px 8px;background:#e6e7e0;opacity:.45;transition:.25s}#strip img{width:100%;height:100%;object-fit:cover}#strip button.on{opacity:1;transform:translateY(-7px) rotate(-3deg)}
+@media(max-width:899px){#duo{display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#duo::-webkit-scrollbar{display:none}
+#stage{padding:58px 0 8px;min-height:calc(100dvh - 84px);grid-template-rows:1fr auto}#pic{height:min(66dvh,112vw)}#card{padding:11px 11px 0}#card span{height:calc(100% - 54px)}#card b{font-size:21px;line-height:52px}
+#stk button{width:42%}#stk button:nth-child(1){left:-19%;top:-7%}#stk button:nth-child(2){right:-19%;top:47%}#stk button:nth-child(3){left:-18%;bottom:0}#stk button:nth-child(4){right:-18%;top:-6%}
+#dn{display:block;padding:8px 16px;font:500 15px var(--fs);color:#c3d2d6;animation:tp 1.9s infinite}
+#info{overflow:visible;padding:10px 18px 30px}.nv{padding:0 2px 6px;background:#030708}.ar{width:40px}}
 
 /* ── 레오와 마주 앉기 ── */
 #leo{background:#030708;overflow:hidden;cursor:pointer}
@@ -216,11 +222,9 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 
 <section class="view" id="one" role="dialog" aria-modal="true" aria-labelledby="oN" hidden>
   <button class="x" id="oX" aria-label="내려놓기">✕</button>
-  <div id="pic"><div id="card"><button class="sd ft" id="flipA" aria-label="사진 뒤집기"><span><img id="oI" alt=""></span><b id="oF"></b></button>
-    <div class="sd bk" id="flipB"><h2 id="oN"></h2><p id="oS"></p><div class="pt" id="oT"></div><pre id="oP"></pre></div></div><div id="stk"></div>
-    <button class="ar" id="prev" aria-label="이전 사진">←</button><button class="ar" id="next" aria-label="다음 사진">→</button></div>
-  <div class="act"><button class="tape" id="flip"></button><button class="tape" id="copy">프롬 복사</button><span class="rel" id="oR"></span></div>
-  <div id="strip"></div>
+  <div id="duo"><div id="stage"><div id="pic"><div id="card"><span><img id="oI" alt=""></span><b id="oF"></b></div><div id="stk"></div></div><button id="dn">아래로 내리면 프롬이 있어요 ↓</button></div>
+    <div id="info"><h2 id="oN"></h2><p id="oS"></p><div class="rel" id="oR"></div><div id="oP"></div></div></div>
+  <div class="nv"><button class="ar" id="prev" aria-label="이전 사진">←</button><div id="strip"></div><button class="ar" id="next" aria-label="다음 사진">→</button></div>
 </section>
 
 <div id="say" role="status"></div>
@@ -246,42 +250,42 @@ const DATA={
     prompt:{
       "기본": "boy, adult, white skin, short hair, bangs, choppy bangs, auburn hair, reddish brown hair, uneven eyes, heterochromia, red eyes, white eyes, x-shaped pupils, sharp teeth, stitches, neck, skeletal wings, halo, melting",
       "의상": "black high collar priest coat, open collar, white shirt, silver cross chains, black gloves"
-    } },
+    }, 스티커:["stk_93562b7f_1.webp", "stk_93562b7f_2.webp", "stk_93562b7f_3.webp"] },
   { name:"모모", sub:"", img:"oc_139b8cc6.webp", pos:"50% 20%",
     prompt:{
       "기본": "boy, adult male, 1.3::handsome male::, 1.3::samoyed dog ears::, 1.3::big fluffy white dog tail::, bright skin, short hair, 1.5::fluffy hair, soft messy curls::, eyes visible through hair, white hair, lavender tint, tareme, white eyes, blush, skin fang",
       "의상": "oversized cream hoodie, sleeves past wrists"
-    } },
-  { name:"루카", sub:"", img:"oc_7f44a2eb.webp", pos:"50% 20%",
+    }, 스티커:["stk_0666468b_1.webp", "stk_0666468b_2.webp", "stk_0666468b_3.webp"] },
+  { name:"루카", sub:"", img:"oc_e42b6a06.webp", pos:"50% 20%",
     prompt:{
-      "기본": "boy, wolf boy, wolf ears, veiny hands, adult, fair skin, pink blush, wolf cut, layered hair, medium hair, long hair between eyes, 1.3::silver white hair, colored inner hair, blue inner hair::, sleepy eyes, half-closed eyes, blue eyes, slit pupils, sloped eyebrows, mole above mouth, single earring, wolf tail",
+      "기본": "boy, wolf boy, 1.4::white wolf ears, chestnut brown gradient ear tips::, veiny hands, adult, fair skin, pink blush, wolf cut, layered hair, medium hair, long hair between eyes, 1.4::silver white hair, colored inner hair, chestnut brown inner hair::, sleepy eyes, half-closed eyes, 1.3::reddish brown eyes::, slit pupils, sloped eyebrows, mole above mouth, single earring, wolf tail",
       "의상": "leather collar, collar, broken chain, chain, black coat, long coat"
-    } },
+    }, 스티커:["stk_15774fe8_1.webp", "stk_15774fe8_2.webp", "stk_15774fe8_3.webp"] },
   { name:"카인", sub:"", img:"oc_079f7614.webp", pos:"50% 20%",
     prompt:{
       "기본": "boy, human, slim, toned, adult, bronze skin, dark skin, short hair, bangs, ash blonde hair, almond-shaped eyes, dark blue eyes, cross-shaped pupils, fang out, blood from mouth",
       "의상": "black leather jacket, wine red shirt, unbuttoned collar, silver chain necklace, silver rings"
-    } },
+    }, 스티커:["stk_7f769ee3_1.webp", "stk_7f769ee3_2.webp", "stk_7f769ee3_3.webp"] },
   { name:"도트", sub:"", img:"oc_c01af386.webp", pos:"50% 20%",
     prompt:{
       "기본": "1boy, adult man, mid 20s, sharp handsome face, tall, lean build, pure white skin, 1.3::single small black mole under left eye::, 1.3::floppy white dalmatian ears with a few medium-sized black patches, thin white dalmatian tail with a few medium-sized black patches::, messy white hair, a few medium-sized black patches in hair, pale grey eyes, 1.3::ring-shaped pupils::, 1.2::jagged shark teeth, black tongue::, 1.3::soft pale pink blush on joints, pinkish knuckles, pinkish fingertips, pinkish elbows, pinkish collarbones, faint flushed shoulders::, multiple silver ear piercings, black ring lip piercing",
       "의상": "loose white shirt, rolled up sleeves, open collar, loose black necktie, black harness straps, black trousers, black and white color palette with soft pink accents"
-    } },
+    }, 스티커:["stk_fe61fd92_1.webp", "stk_fe61fd92_2.webp", "stk_fe61fd92_3.webp"] },
   { name:"설유현", sub:"", img:"oc_10313308.webp", pos:"50% 20%",
     prompt:{
       "기본": "1boy, adult man, 26 years old, 1.2::cold elegant beautiful face, long white eyelashes::, tall, slender build, very fair skin, 1.2::thick fluffy white arctic fox ears, large fluffy white fox tail::, pale blue grey tail tip, medium length layered white hair, soft blue grey shadows in hair, long side bangs, 1.2::pale icy blue grey eyes::, upturned fox eyes, small mole under lip, faint red nose tip, reddened ear tips",
       "의상": "oversized white padded long coat, thick white fur collar, layered pale grey blue knit sweater, long dusty blue knitted scarf wrapped twice, white gloves, light grey trousers, white snow boots, small silver snowflake brooch, muted white and dusty blue color palette"
-    } },
+    }, 스티커:["stk_1068c4ca_1.webp", "stk_1068c4ca_2.webp", "stk_1068c4ca_3.webp"] },
   { name:"서무진", sub:"", img:"oc_1a364864.webp", pos:"50% 20%",
     prompt:{
       "기본": "1boy, adult man, 28 years old, 1.2::strikingly handsome, sharp jawline, long eyelashes::, tall, lean muscular build, wolf ears, wolf tail, dark ash brown wolf cut hair, grey streaks, sharp pale gold eyes, small fang, scar across nose bridge, 1.2::fully visible face, uncovered mouth and chin::",
       "의상": "modern ninja outfit, black sleeveless high collar top, fishnet undershirt, black arm guards, bandaged hands, dark grey sash, kunai holster on thigh, short sword on back"
-    } },
+    }, 스티커:["stk_1b8fd15c_1.webp", "stk_1b8fd15c_2.webp", "stk_1b8fd15c_3.webp"] },
   { name:"루이", sub:"", img:"oc_9b0c9448.webp", pos:"50% 20%",
     prompt:{
-      "기본": "1boy, adult man, early 20s, 1.2::cute soft face, big round droopy eyes::, sky blue eyes, sparkling pupils, short upturned worried eyebrows, slim build, 1.2::floppy drooping sheep ears::, small curled ram horns, 1.2::soft loose wavy white hair::, medium short hair, airy bangs, slightly tousled, pale sky blue gradient hair tips, fair skin, rosy cheeks",
+      "기본": "1boy, adult man, early 20s, 1.2::cute soft face, big round droopy eyes::, sky blue eyes, sparkling pupils, short upturned worried eyebrows, slim build, 1.3::human ears, extra sheep ears, two pairs of ears, floppy drooping sheep ears::, small curled ram horns, 1.2::soft loose wavy white hair::, medium short hair, airy bangs, slightly tousled, pale sky blue gradient hair tips, fair skin, rosy cheeks",
       "의상": "oversized fluffy white hoodie, sky blue scarf, sleeves past wrists, small bell on collar"
-    } },
+    }, 스티커:["stk_166115ce_1.webp", "stk_166115ce_2.webp", "stk_166115ce_3.webp"] },
   { name:"토우마", sub:"", img:"817849d07b.webp", pos:"50% 20%",
     prompt:{
       "기본": "boy, adult male, handsome dokkaebi, supernatural humanoid, 1.5::ash gray skin::, 1.3::charcoal black skin undertones::, 1.5::pure white hair::, 1.4::white hair gradually transitioning into deep black toward the hair tips::, 1.3::smooth white-to-black gradient hair::, 1.5::vivid crimson red inner hair::, 1.4::red inner hair concentrated only on the lower inner layers underneath the outer hair::, wolf cut hairstyle, layered shaggy hair, tousled hair, sharp hair strands, 1.5::vivid crimson red eyes::, narrow vertical slit pupils, thin elongated cat-like pupils, feline eyes, single short dokkaebi horn on the right forehead, 1.5::crimson red horn gradually fading into deep black::, mysterious and intimidating aura, otherworldly beauty, sharp facial features, dark fantasy character design,",
@@ -640,11 +644,10 @@ let bx=innerWidth/2,by=innerHeight*.45,cx_=bx,cy_=by,br_=0;const bmv=()=>{cx_+=(
 $('lib').addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){bx=innerWidth/2+(e.clientX-innerWidth/2)*.5;by=innerHeight/2+(e.clientY-innerHeight/2)*.5;if(!br_)br_=requestAnimationFrame(bmv)}});bmv();
 const bmid=()=>{bx=innerWidth/2;by=innerHeight*.5;if(!br_)br_=requestAnimationFrame(bmv)};addEventListener('resize',bmid);
 
-/* ── 사진 집어 들기: 앞면은 그림, 뒷면은 프롬 ── */
-let cur=null,set=[],tab=0,from=null;const one=$('one'),url=c=>'#'+c.k+'='+encodeURIComponent(c.name);
-const side=b=>{$('card').classList.toggle('back',b);$('flip').textContent=b?'앞면 보기':'뒤집어서 프롬 보기';$('flipA').inert=b;$('flipB').inert=!b};
+/* ── 사진 집어 들기: 왼쪽은 치비로 꾸민 사진, 오른쪽(폰은 아래)은 프롬 ── */
+let cur=null,set=[],from=null;const one=$('one'),url=c=>'#'+c.k+'='+encodeURIComponent(c.name);
 const open1=(c,rep)=>{from=from||document.activeElement;if(rep){history.replaceState(null,'',url(c));route()}else location.hash=url(c).slice(1)};
-const show=c=>{if(cur===c)return;const first=!cur;cur=c;set=list.includes(c)?list:LIB[c.k];tab=0;one.hidden=false;react(c);side(false);
+const show=c=>{if(cur===c)return;const first=!cur;cur=c;set=list.includes(c)?list:LIB[c.k];one.hidden=false;react(c);$('duo').scrollTop=$('info').scrollTop=0;
   $('oI').src=th(c.img);const im=new Image();im.onload=()=>{if(cur===c)$('oI').src=c.img};im.src=c.img;$('oI').alt=c.name;$('oI').style.objectPosition=c.pos||'50% 20%';
   if(!calm)$('pic').animate(first?[{transform:'translateY(60px) scale(.55) rotate(-9deg)',opacity:0},{transform:'none',opacity:1}]:[{transform:'translateX(30px) rotate(3deg)',opacity:.2},{transform:'none',opacity:1}],{duration:first?480:260,easing:'cubic-bezier(.2,.9,.3,1.2)'});
   $('stk').innerHTML=(c.스티커||[]).slice(0,4).map((f,i)=>`<button data-i="${i}" aria-label="${esc(c.name)} 스티커 ${i+1}"><img src="${esc(f)}" alt=""></button>`).join('');
@@ -655,20 +658,18 @@ const show=c=>{if(cur===c)return;const first=!cur;cur=c;set=list.includes(c)?lis
   if(first||$('strip').set!==set){$('strip').set=set;$('strip').innerHTML=set.map((x,i)=>`<button data-i="${i}" aria-label="${esc(x.name)}">${pic(x)}</button>`).join('')}
   const i=set.indexOf(c);[...$('strip').children].forEach((b,k)=>b.classList.toggle('on',k===i));const s=$('strip').children[i];if(s)$('strip').scrollTo({left:s.offsetLeft-$('strip').clientWidth/2+30,behavior:first?'instant':'smooth'});
   for(const d of[1,-1]){const n=set[(i+d+set.length)%set.length];if(n)new Image().src=n.img}prm();if(first)$('oX').focus({preventScroll:true})};
-const prm=()=>{const ks=Object.keys(cur.prompt||{});$('oT').innerHTML=ks.length>1?ks.map((k,i)=>`<button data-i="${i}" aria-pressed="${i===tab}">${esc(k)}</button>`).join(''):'';$('oP').textContent=cur.prompt?.[ks[tab]]||'';$('copy').hidden=!ks.length};
+const prm=()=>{const ks=Object.keys(cur.prompt||{}).filter(k=>cur.prompt[k]);$('oP').innerHTML=ks.map(k=>`<article class="pmt"><header><h3>${esc(ks.length>1||k!=='기본'?k:'프롬')}</h3><button data-k="${esc(k)}">복사</button></header><pre>${esc(cur.prompt[k])}</pre></article>`).join('');$('dn').hidden=!ks.length};
 const step=d=>{const i=set.indexOf(cur);open1(set[(i+d+set.length)%set.length],1)},shut=()=>{if(cur)location.hash=cur.k};
 $('stk').onclick=e=>{const b=e.target.closest('button');if(b&&!calm)b.animate([0,-14,12,-7,0].map((d,i)=>({transform:`translateY(${i%2?-9:0}px) rotate(calc(var(--r) + ${d}deg))`})),{duration:520})};
-$('oX').onclick=shut;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('flip').onclick=()=>side(!$('card').classList.contains('back'));
-let swiped=0;$('flipA').onclick=()=>{if(performance.now()-swiped>350)side(true)};
-one.addEventListener('click',e=>{if(e.target===one)shut()});
+$('oX').onclick=shut;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('dn').onclick=()=>$('info').scrollIntoView({behavior:calm?'auto':'smooth'});
+one.addEventListener('click',e=>{if(e.target===one||e.target===$('stage'))shut()});
 $('strip').onclick=e=>{const b=e.target.closest('button');if(b)open1(set[+b.dataset.i],1)};
 $('oR').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.u.slice(1)};
-$('oT').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;prm()}};
-$('copy').onclick=async()=>{const t=$('oP').textContent,b=$('copy');let ok=false;try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';one.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(x){}
+$('oP').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const t=cur.prompt[b.dataset.k];let ok=false;try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';one.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(x){}
   if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(x){}
-  if(ok){const k=Object.keys(cur.prompt);b.textContent=k.length>1?k[tab]+' 프롬 복사됐어요':'복사됐어요';setTimeout(()=>b.textContent='프롬 복사',1700)}else{side(true);getSelection().selectAllChildren($('oP'));b.textContent='길게 눌러 복사'}};
-let sx=null,sy=0;$('pic').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-$('pic').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx,v=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(v)*1.4){swiped=performance.now();step(d<0?1:-1)}});
+  if(ok){b.textContent='복사됐어요';setTimeout(()=>b.textContent='복사',1700)}else{getSelection().selectAllChildren(b.closest('.pmt').querySelector('pre'));b.textContent='길게 눌러 복사'}};
+let sx=null,sy=0;$('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx,v=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(v)*1.4)step(d<0?1:-1)});
 addEventListener('keydown',e=>{if(!cur){if(e.key==='Escape'&&at!=='room'&&$('eye').hidden)location.hash='room';if(at==='leo'&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight')&&!e.target.closest('a,button')){e.preventDefault();next()}return}
   if(e.key==='Escape')shut();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
   if(e.key==='Tab'){const f=[...one.querySelectorAll('button')].filter(b=>b.offsetParent&&!b.closest('[inert]')),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
