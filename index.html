@@ -73,9 +73,14 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 .glow{pointer-events:none;-webkit-mask:radial-gradient(225px 78px at 333px 350px,#000000a6 0,#0000008f 22%,#00000059 46%,#00000024 70%,#0000000a 86%,#0000);mask:radial-gradient(225px 78px at 333px 350px,#000000a6 0,#0000008f 22%,#00000059 46%,#00000024 70%,#0000000a 86%,#0000)}
 .glow canvas{width:100%;height:100%}
 .lit #dark{opacity:.12}
-.tag{position:absolute;pointer-events:none;font:600 27px/1.2 var(--fs);color:#fff;text-shadow:0 0 12px #000,0 0 4px #000;white-space:nowrap}
+.tag{position:absolute;text-decoration:none;padding:12px 14px;margin:-12px -14px;transition:color .2s;font:600 27px/1.2 var(--fs);color:#fff;text-shadow:0 0 12px #000,0 0 4px #000;white-space:nowrap}
 .tag::before{content:"";display:inline-block;width:20px;height:20px;margin-right:9px;vertical-align:-1px;background:currentColor;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);animation:tw 3.2s infinite}
 .tag small{font:500 18px var(--fb);color:#b9c9cf;margin-left:8px}
+@media(hover:hover){.tag:hover{color:#8fe0d8}}
+.tb{position:absolute;z-index:5;left:1150px;top:575px;min-height:58px;padding:13px 24px 14px;background:#eef2f1;color:#142023;font:600 23px/1.35 var(--fs);text-decoration:none;border-radius:26px;box-shadow:0 10px 24px #000a;transform-origin:0 0;animation:tb 3.4s infinite ease-in-out;transition:opacity .35s;white-space:nowrap}
+.tb::before{content:"";position:absolute;left:62px;top:-13px;width:26px;height:20px;background:#eef2f1;clip-path:polygon(0 0,100% 100%,18% 100%)}
+.sulk .tb{top:700px;left:1130px}@keyframes tb{0%,100%{transform:none}50%{transform:translateY(-6px)}}@media(hover:hover){.tb:hover{background:#fff;color:#a8323b}}
+.dots{display:inline-flex;gap:7px;padding:9px 2px}.dots i{width:9px;height:9px;border-radius:50%;background:#53666b;animation:dt 1.1s infinite}.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}@keyframes dt{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-6px);opacity:1}}
 @keyframes tw{50%{transform:scale(.55);opacity:.6}}
 .phone{padding:16px 9px;border-radius:17px;background:#05080a;box-shadow:0 0 0 2px #3b4b50,0 0 50px #6fd6cf30}
 .phone span{display:grid;grid-template-columns:1fr 1fr;gap:5px;height:100%;padding:6px;border-radius:8px;background:#cfe3e6;align-content:center}
@@ -144,7 +149,7 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
 #leo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 42%,#030708b0 66%,#030708f5 88%)}
 #tw{position:absolute;z-index:3;left:24px;right:24px;bottom:104px;display:flex;flex-direction:column;gap:22px}#talk{font:400 clamp(23px,2.7vw,40px)/1.65 var(--fs);white-space:pre-line;min-height:3.3em;text-shadow:0 2px 14px #000}
 #talk::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.35em;background:var(--ice);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);animation:tw 1.6s infinite}
-#pick:empty{display:none}#pick{display:flex;flex-direction:column;gap:10px;align-items:flex-start}#pick button{font-size:18px;min-height:50px}
+#tap{font-size:15px;color:#b4c4c9;margin-top:-10px;opacity:0;transition:opacity .4s}#tap.on{opacity:1;animation:tp 1.7s infinite}@keyframes tp{50%{opacity:.45}}#pick:empty{display:none}#pick{display:flex;flex-direction:column;gap:10px;align-items:flex-start}#pick button{font-size:18px;min-height:50px}
 #links{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;gap:4px;overflow-x:auto;padding:10px 14px 18px;scrollbar-width:none}#links a{flex:none;min-height:46px;padding:0 13px;display:flex;align-items:center;text-decoration:none;font:500 15px var(--fb);color:#c9d6db}#links a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 @media(min-width:900px){#leo .cv{left:auto;right:0;width:64%;-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%)}#tw{left:7vw;right:auto;width:46vw;bottom:19vh}#links{left:calc(7vw - 13px)}}
 
@@ -184,12 +189,13 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
     <a class="o phone" href="#friends" id="wPhone" aria-label="친구들 보기" style="left:372px;top:606px;width:122px;height:206px"><span></span></a>
     <a class="o" href="#dream" id="wBox" aria-label="드림 상자 열기" style="left:560px;top:506px;width:300px;height:327px"></a>
     <div id="dark"></div>
-        <span class="tag" style="left:112px;top:22px">자캐<small id="n1"></small></span>
-    <span class="tag" style="left:656px;top:22px">자관<small id="n3"></small></span>
-    <span class="tag" style="left:376px;top:842px">친구들</span>
-    <span class="tag" style="left:648px;top:842px">드림<small id="n2"></small></span>
-    <span class="tag" style="left:160px;top:842px;font-size:22px" id="lampT">불 켜기</span>
-    <span class="tag" style="left:1190px;top:842px">레오</span>
+        <a class="tag" href="#oc" style="left:112px;top:22px">자캐<small id="n1"></small></a>
+    <a class="tag" href="#pair" style="left:656px;top:22px">자관<small id="n3"></small></a>
+    <a class="tag" href="#friends" style="left:376px;top:842px">친구들</a>
+    <a class="tag" href="#dream" style="left:648px;top:842px">드림<small id="n2"></small></a>
+    <button class="tag" style="left:160px;top:842px;font-size:22px" id="lampT">불 켜기</button>
+    <a class="tag" href="#leo" style="left:1135px;top:842px">레오한테 말 걸기</a>
+    <a class="tb" id="tb" href="#leo" aria-label="레오한테 말 걸기"><span></span></a>
   </div></div>
 </main>
 
@@ -198,7 +204,7 @@ img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-of
   <div id="grid"></div><p id="none" hidden>…그런 애 없는데요.<br>저는 있어요.</p></div><div id="beam2"></div></main>
 
 <main class="view" id="leo" hidden><canvas class="live cv" width="832" height="1216" role="img" aria-label="레오"></canvas><div id="mems"></div>
-  <div id="tw"><div id="pick"></div><p id="talk" role="status"></p></div><div id="links"></div></main>
+  <div id="tw"><div id="pick"></div><p id="talk" role="status"></p><p id="tap">화면을 누르면 계속 얘기해요</p></div><div id="links"></div></main>
 
 <main class="view" id="friends" hidden><div class="hp"><img class="wp" src="ff470548aa.webp" alt=""><div class="scr"><div class="clk" id="clk"></div><p class="dt" id="dt"></p><div id="nts"></div><div class="apps" id="fr"></div>
   <a class="ad" href="https://defined.luv3r.me/" target="_blank" rel="noopener"><i>광고</i><img class="bt" src="9a5ff20968.webp" alt="락스 한 통"><span>잠깐, 유한이라고?<br><b class="lg">유한락스</b><br>유한 님과 아무 관계 없음 (아마도) · 마시지 마세요</span><img class="wd" src="df17a33d87.webp" alt="유한" loading="lazy"></a></div></div></main>
@@ -557,8 +563,12 @@ const fit=()=>{const W=room.clientWidth,H=room.clientHeight;if(!W)return;const s
 room.addEventListener('pointermove',e=>aim(e.clientX,e.clientY));room.addEventListener('pointerdown',e=>aim(e.clientX,e.clientY));
 room.addEventListener('scroll',()=>{if(matchMedia('(hover:none)').matches||innerWidth<900)aim(innerWidth/2,innerHeight*.42);if(room.scrollLeft<1600*K*.35)$('hint').textContent='';document.querySelector('.logo').style.opacity=room.scrollLeft<1600*K*.42?0:1});
 new ResizeObserver(fit).observe(room);
+$('lampT').onclick=()=>$('lamp').click();
+/* 레오가 먼저 말을 거는 말풍선: 누르면 대화로 */
+const TB={n:['…저기요.','…저한텐 말 안 걸어요?','누르면 대답해 줄게요.','…심심한데.'],m:['…나 삐졌는데요.','달래 주면 안 돼요?','…여기요. 여기.'],l:['…눈부신데.','…말 걸 거면 지금요.']};let ti=0;
+const tbs=()=>{const b=$('tb').firstChild,set=lit?TB.l:mad?TB.m:TB.n;b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';clearTimeout(tbs.a);clearTimeout(tbs.b);tbs.a=setTimeout(()=>{b.textContent=set[ti++%set.length];tbs.b=setTimeout(tbs,4600)},1500)};
 let mad=false,ons=0;const room_=$('scene');
-const face=(now)=>{const n=lit?(ons%2?'sq':'hand'):mad?'sulk':'';const go=()=>{room_.classList.toggle('sulk',n==='sulk');LIVE.face(n);if(LIVE.still)LIVE.plain(n)};if(now||calm)return go();room_.classList.add('swap');setTimeout(()=>{go();setTimeout(()=>room_.classList.remove('swap'),90)},170)};
+const face=(now)=>{const n=lit?(ons%2?'sq':'hand'):mad?'sulk':'';const go=()=>{room_.classList.toggle('sulk',n==='sulk');tbs();LIVE.face(n);if(LIVE.still)LIVE.plain(n)};if(now||calm)return go();room_.classList.add('swap');setTimeout(()=>{go();setTimeout(()=>room_.classList.remove('swap'),90)},170)};
 $('lamp').onclick=()=>{lit=!lit;if(lit)ons++;scene.classList.toggle('lit',lit);$('lampT').textContent=lit?'불 끄기':'불 켜기';face();say(lit?(ons%2?'…눈부셔요. 꺼 주세요.':'…아, 진짜요?'):mad?'…흥.':'…네. 이게 좋아요.')};
 
 /* ── 벽 · 상자 · 사슬에 걸린 사진들 ── */
@@ -618,8 +628,8 @@ addEventListener('keydown',e=>{if(!cur){if(e.key==='Escape'&&at!=='room'&&$('eye
 const LN=[[D.레오.첫마디,-1]];D.레오.장면.forEach((s,i)=>s.대사.forEach(t=>LN.push([t,i])));LN.push([D.레오.끝말,D.레오.장면.length]);
 $('mems').innerHTML=[...D.레오.장면,{img:D.레오.끝사진,pos:'50% 22%'}].map(s=>`<img class="mem" src="${esc(s.img)}" alt="" loading="lazy" style="object-position:${esc(s.pos||'50% 30%')}">`).join('');
 $('links').innerHTML=D.레오.링크.map(l=>`<a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('');
-let li=0,tmr=0;const type=()=>{const t=LN[li][0];clearInterval(tmr);[...$('mems').children].forEach((m,i)=>m.classList.toggle('on',i===LN[li][1]));$('pick').innerHTML='';let n=calm?t.length:0;$('talk').textContent=t.slice(0,n);
-  const end=()=>{clearInterval(tmr);tmr=0;$('talk').textContent=t;if(li===LN.length-1)$('pick').innerHTML='<button class="tape" data-g="stay">조금만 더 있을게</button><button class="tape" data-g="go">…갈게</button>'};if(calm)return end();tmr=setInterval(()=>{n++;$('talk').textContent=t.slice(0,n);if(n>=t.length)end()},48);type.end=end};
+let li=0,tmr=0;const type=()=>{const t=LN[li][0];clearInterval(tmr);[...$('mems').children].forEach((m,i)=>m.classList.toggle('on',i===LN[li][1]));$('pick').innerHTML='';$('tap').classList.remove('on');let n=calm?t.length:0;$('talk').textContent=t.slice(0,n);
+  const end=()=>{clearInterval(tmr);tmr=0;$('talk').textContent=t;$('tap').classList.toggle('on',li<3);if(li===LN.length-1)$('pick').innerHTML='<button class="tape" data-g="stay">조금만 더 있을게</button><button class="tape" data-g="go">…갈게</button>'};if(calm)return end();tmr=setInterval(()=>{n++;$('talk').textContent=t.slice(0,n);if(n>=t.length)end()},48);type.end=end};
 const next=()=>{if(tmr)return type.end();if(li<LN.length-1){li++;type()}};
 $('leo').onclick=e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-g]');if(b){if(b.dataset.g==='go')return location.hash='room';li=1;return type()}next()};
 
@@ -644,10 +654,10 @@ let at='';const PG={room:'room',leo:'leo',friends:'friends',oc:'lib',dream:'lib'
 const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k,n]=h.split('=');if(!PG[k]){k='room';n=null}let c=null;if(n&&LIB[k]){try{n=decodeURIComponent(n)}catch(e){}c=LIB[k].find(x=>x.name===n)}
   const go=()=>{for(const v of['room','lib','leo','friends'])$(v).hidden=v!==PG[k];$('eye').hidden=true;$('home').hidden=k==='room'||!!c;$('bgm').hidden=!!c;
     if(LIB[k]&&(kind!==k||at!==k&&!LIB[at]||!$('grid').children.length)){if(kind!==k){chip='';$('q').value=''}kind=k;lw=$('lib').clientWidth;draw();if(!c)$('lib').scrollTop=0}
-    if(k==='leo'&&at!=='leo'){li=0;type()}if(k==='friends'&&at!=='friends')phone();
+    if(k==='room')tbs();if(k==='leo'&&at!=='leo'){LN[0][0]=mad?'…이제 왔어요?':D.레오.첫마디;li=0;type()}if(k==='friends'&&at!=='friends')phone();
     if(k!==at&&!LIB[k])$(PG[k]).scrollTop=0;
     if(c)show(c);else if(cur){cur=null;one.hidden=true;if(from?.isConnected)from.focus({preventScroll:true});from=null}
-    if(k==='leo'&&mad){mad=false;mood(0);face(1);setTimeout(()=>say('…이제 왔어요?'),900)}
+    if(k==='leo'&&mad){mad=false;mood(0);face(1)}
     if(k==='room'&&at!=='room'){if(mad&&!lit)setTimeout(()=>say('…재밌었어요? 걔네랑.'),1100);fit();const s=innerWidth<900?1240*K-innerWidth/2:0;room.scrollLeft=s;aim(innerWidth<900?innerWidth/2:innerWidth*.42,innerHeight*.45)}
     at=k};
   const same=PG[at]===PG[k]&&at&&(k===at||c||cur),ob=!calm&&!busy&&at==='room'&&{oc:'wOc',pair:'wPair',dream:'wBox',friends:'wPhone',leo:'wLeo'}[k];
@@ -656,7 +666,7 @@ const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k
   $('fit').animate([{transform:'none'},{transform:`translate(${(innerWidth/2-X)*.55}px,${(innerHeight*.46-Y)*.55}px) scale(1.55)`}],{duration:430,easing:'cubic-bezier(.5,0,.7,.6)',fill:'forwards'}).finished.then(a=>wink(()=>{go();a.cancel()}))};
 addEventListener('hashchange',route);
 if(PG[location.hash.slice(1).split('=')[0]])route();else $('eye').onclick=()=>{$('eye').onclick=null;const w=$('eye').querySelector('canvas').clientWidth;$('eye').querySelector('p').style.visibility=$('eye').querySelector('small').style.visibility='hidden';wink(()=>{history.replaceState(null,'','#room');route0()},{slow:1.5,x:innerWidth/2+w*.1104,y:innerHeight*.44+w*.0109,ly:innerHeight*.44,r:innerHeight*.215})};
-const route0=()=>{busy=1;route();setTimeout(()=>say('…왔으면 보고 가요.'),900)};
+const route0=()=>{busy=1;route();setTimeout(()=>say('…왔으면 말이라도 걸어요.'),900)};
 $('eye').focus({preventScroll:true});
 }</script>
 </body>
