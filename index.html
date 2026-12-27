@@ -25,13 +25,13 @@
 html,body{height:100%;overflow:hidden}
 body{background:var(--k);color:var(--ice);font:16px/1.6 var(--fb);word-break:keep-all}
 button,input{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}a{color:inherit}
-img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3px}[hidden]{display:none!important}
+img,canvas{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3px}[hidden]{display:none!important}
 .view{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--teal2) transparent}
 
 /* ── 눈 뜨는 첫 화면 ── */
 #eye{z-index:60;background:#000;overflow:hidden;cursor:pointer;display:block;width:100%;text-align:center}
 #eye .lid{position:absolute;inset:0;clip-path:ellipse(80vw 0px at 50% 44%);animation:wake 3.4s .5s cubic-bezier(.6,0,.2,1) forwards}
-#eye img{--w:clamp(860px,112vw,1700px);position:absolute;width:var(--w);max-width:none;left:calc(50% - var(--w)*.505);top:calc(44% - var(--w)*.5324)}
+#eye canvas{--w:clamp(860px,112vw,1700px);position:absolute;width:var(--w);max-width:none;left:calc(50% - var(--w)*.505);top:calc(44% - var(--w)*.5324)}
 #eye .lid::after{content:"";position:absolute;inset:0;background:radial-gradient(70vw 26vh at 50% 44%,#0000 45%,#000d)}
 @keyframes wake{0%,30%,54%{clip-path:ellipse(80vw 0px at 50% 44%)}17%{clip-path:ellipse(80vw 9vh at 50% 44%)}42%{clip-path:ellipse(80vw 13vh at 50% 44%)}100%{clip-path:ellipse(80vw 21vh at 50% 44%)}}
 #eye p{position:absolute;left:0;right:0;top:73%;font:400 clamp(22px,3vw,34px)/1.5 var(--fs);opacity:0;animation:fade 1s 3.4s forwards}
@@ -50,7 +50,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 .curtain{position:absolute;left:880px;right:-1200px;top:-200px;height:1000px;background:linear-gradient(90deg,#0000,#06161899 0 1%,#0000 4%),linear-gradient(#0004,#0000 30%,#0007),repeating-linear-gradient(90deg,#0a3032 0,#14686a 22px,#2b9791 40px,#0f4d50 58px,#092a2d 71px,#125b5c 96px,#1f8580 112px,#0a3335 131px)}
 .leo,.glow{position:absolute;left:905px;top:-62px;width:660px;height:965px}
 .leo{-webkit-mask:linear-gradient(90deg,#0000,#000 17% 84%,#0000);mask:linear-gradient(90deg,#0000,#000 17% 84%,#0000)}
-.leo img{width:100%;height:100%}
+.leo canvas{width:100%;height:100%}
 .desk{position:absolute;left:-1200px;right:-1200px;top:792px;bottom:-200px;background:linear-gradient(#53676b 0 3px,#233236 4px,#141d20)}
 .o{position:absolute;display:block;transition:filter .3s}
 .pola{position:absolute;padding:9px 9px 30px;background:#e9eef0;box-shadow:0 10px 20px #0009;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -58,9 +58,8 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 .pola::before{content:"";position:absolute;left:50%;top:-6px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef8a8f,var(--scar) 55%,#6d1f25)}
 .o:hover .pola{transform:rotate(calc(var(--r)*.3)) translateY(-6px)}
 #dark{position:absolute;left:0;top:0;width:7000px;height:7000px;margin:-3500px 0 0 -3500px;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 0,#0204051f 130px,#020405a8 270px,#020405e6 400px);transition:opacity .6s;will-change:transform}
-.glow{pointer-events:none;filter:brightness(1.12);-webkit-mask:radial-gradient(42px 18px at 259px 344px,#000 35%,#0000),radial-gradient(41px 18px at 408px 358px,#000 35%,#0000);mask:radial-gradient(42px 18px at 259px 344px,#000 35%,#0000),radial-gradient(41px 18px at 408px 358px,#000 35%,#0000);animation:blink 6s infinite}
-.glow img{width:100%;height:100%}
-@keyframes blink{0%,94%,100%{opacity:1}95.5%,97%{opacity:0}}
+.glow{pointer-events:none;filter:brightness(1.12);-webkit-mask:radial-gradient(42px 18px at 259px 344px,#000 35%,#0000),radial-gradient(41px 18px at 408px 358px,#000 35%,#0000);mask:radial-gradient(42px 18px at 259px 344px,#000 35%,#0000),radial-gradient(41px 18px at 408px 358px,#000 35%,#0000)}
+.glow canvas{width:100%;height:100%}
 .lit #dark{opacity:.12}
 .tag{position:absolute;pointer-events:none;font:600 27px/1.2 var(--fs);color:#fff;text-shadow:0 0 12px #000,0 0 4px #000;white-space:nowrap}
 .tag::before{content:"";display:inline-block;width:20px;height:20px;margin-right:9px;vertical-align:-1px;background:currentColor;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);animation:tw 3.2s infinite}
@@ -107,10 +106,6 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 #grid[data-z=s] .c b{font-size:14px}#grid[data-z=s] .c em{display:none}
 @media(hover:hover){.c:hover img{transform:scale(1.06)}#grid:has(.c:hover) .c:not(:hover) img{filter:brightness(.5) saturate(.6)}}
 #none{padding:70px 0;text-align:center;font:400 20px/1.7 var(--fs);color:var(--dim)}
-/* 구석에서 보고 있는 레오 */
-#peek{position:fixed;z-index:30;right:14px;bottom:calc(var(--nav) + 14px);width:132px;height:38px;overflow:hidden;clip-path:ellipse(50% var(--open,50%) at 50% 50%);transition:clip-path .7s;pointer-events:none;background:#000}
-#peek{filter:drop-shadow(0 0 5px #000)}#peek img{position:absolute;width:354px;max-width:none;left:-113px;top:-169px}
-
 /* ── 크게 보기 ── */
 #one{z-index:55;background:var(--k);display:grid;grid-template-rows:auto auto 1fr;overflow-y:auto}
 #one .pic{position:relative;height:62vh;height:62dvh;overflow:hidden;touch-action:pan-y;background:#05080a}
@@ -128,7 +123,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 
 /* ── 레오 ── */
 .hero{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#041012}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,var(--k) 96%)}
 .hero div{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--nav) + 26px)}
 .hero h1{font:700 clamp(150px,27vw,400px)/.74 var(--ff);letter-spacing:-.02em}
@@ -161,8 +156,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
  .pg{padding:var(--nav) 0 60px}.bar{padding-top:18px}
  .tabs button{font-size:38px}.tabs{gap:30px}.tools{margin-top:0;position:absolute;right:0;top:24px;width:min(560px,52%)}
  #grid{--m:206px;gap:30px 18px}#grid[data-z=s]{--m:118px}#grid[data-z=l]{--m:310px}
- #peek{bottom:22px;right:28px;width:178px;height:50px}#peek img{width:478px;left:-152px;top:-229px}
- .hero{margin-top:calc(var(--nav)*-1)}.hero img{left:auto;right:0;width:66%;object-position:50% 14%;-webkit-mask:linear-gradient(90deg,#0000,#000 36%);mask:linear-gradient(90deg,#0000,#000 36%)}.hero div{bottom:13vh}.hero::after{background:linear-gradient(#0000 70%,var(--k) 99%)}
+ .hero{margin-top:calc(var(--nav)*-1)}.hero canvas{left:auto;right:0;width:66%;object-position:50% 14%;-webkit-mask:linear-gradient(90deg,#0000,#000 36%);mask:linear-gradient(90deg,#0000,#000 36%)}.hero div{bottom:13vh}.hero::after{background:linear-gradient(#0000 70%,var(--k) 99%)}
  .fr{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px}
  .rax{grid-template-columns:auto 1fr 1.1fr;padding:30px}.rax .bt{width:120px}.rax .wd{grid-column:3;grid-row:1/3}.rax .nm{grid-column:1/3}
  #one{grid-template:1fr auto/minmax(0,1.25fr) minmax(0,1fr);overflow:hidden}#one .pic{height:auto}#strip{grid-row:2;grid-column:1}.info{grid-row:1/3;grid-column:2;overflow-y:auto;padding:76px 48px 50px}.info h2{font-size:50px}#strip button{width:52px;height:68px}
@@ -174,7 +168,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 </head>
 <body>
 
-<button class="view" id="eye" aria-label="레오의 방으로 들어가기"><span class="lid"><img src="f0f02723c6.webp" alt=""></span><p>…누구예요.</p><small>아무 데나 눌러서 들어가기</small></button>
+<button class="view" id="eye" aria-label="레오의 방으로 들어가기"><span class="lid"><canvas class="live" width="832" height="1216"></canvas></span><p>…누구예요.</p><small>아무 데나 눌러서 들어가기</small></button>
 
 <main class="view" id="room" hidden>
   <div class="logo">Leo</div><div id="hint"></div>
@@ -186,7 +180,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
       <path d="M130 360C240 396 420 336 556 372" fill="none" stroke="#9fb4ba" stroke-width="2"/>
     </svg>
     <div class="curtain"></div>
-    <a class="o leo" href="#leo" aria-label="레오 보기"><img src="f0f02723c6.webp" alt=""></a>
+    <a class="o leo" href="#leo" aria-label="레오 보기"><canvas class="live" width="832" height="1216"></canvas></a>
     <a class="o" href="#oc" id="wOc" aria-label="자캐 사진 보기" style="left:70px;top:100px;width:500px;height:480px"></a>
     <a class="o" href="#pair" id="wPair" aria-label="자관 사진 보기" style="left:622px;top:100px;width:320px;height:440px"></a>
     <div class="desk"></div>
@@ -194,7 +188,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
     <a class="o phone" href="#friends" id="wPhone" aria-label="친구들 보기" style="left:282px;top:606px;width:128px;height:216px"><span></span></a>
     <a class="o" href="#dream" id="wBox" aria-label="드림 상자 열기" style="left:520px;top:560px;width:330px;height:280px"></a>
     <div id="dark"></div>
-    <div class="glow" aria-hidden="true"><img src="f0f02723c6.webp" alt=""></div>
+    <div class="glow" aria-hidden="true"><canvas class="live" data-eye width="832" height="1216"></canvas></div>
     <span class="tag" style="left:88px;top:52px">자캐<small id="n1"></small></span>
     <span class="tag" style="left:650px;top:52px">자관<small id="n3"></small></span>
     <span class="tag" style="left:286px;top:842px">친구들</span>
@@ -214,7 +208,7 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
 </div></main>
 
 <main class="view pg" id="leo" hidden>
-  <header class="hero"><img src="f0f02723c6.webp" alt="레오"><div class="in"><h1>Leo</h1><p id="catch"></p></div></header>
+  <header class="hero"><canvas class="live" width="832" height="1216" role="img" aria-label="레오"></canvas><div class="in"><h1>Leo</h1><p id="catch"></p></div></header>
   <div class="in links" id="links"></div><div id="story"></div>
   <div class="bye"><img id="byeImg" alt="" loading="lazy"><p id="byeTx"></p></div><p class="own" id="own"></p>
 </main>
@@ -230,7 +224,6 @@ img{display:block}:focus-visible{outline:2px solid var(--teal);outline-offset:3p
   <div class="info"><h2 id="oN" tabindex="-1"></h2><p id="oS"></p><div class="rel" id="oR"></div><div class="pt" id="oT"></div><pre id="oP"></pre></div>
 </section>
 
-<div id="peek" aria-hidden="true" hidden><img src="f0f02723c6.webp" alt=""></div>
 <div id="say" role="status"></div>
 <nav id="nav" aria-label="메뉴" hidden><a class="brand" href="#room">Leo</a><a href="#room">방</a><a href="#leo">레오</a><a href="#oc">자캐</a><a href="#dream">드림</a><a href="#pair">자관</a><a href="#friends">친구들</a></nav>
 <svg id="wink" aria-hidden="true"><defs><radialGradient id="wg"><stop stop-color="#fff"/><stop offset=".25" stop-color="#d9f6f4" stop-opacity=".55"/><stop offset="1" stop-color="#6fd6cf" stop-opacity="0"/></radialGradient></defs><path id="wk" fill-rule="evenodd"/><path id="we" fill="none" stroke="#eafcfb"/><circle id="wh" fill="url(#wg)"/><path id="wr" fill="#fff"/><path id="ws" fill="#fff"/></svg>
@@ -424,6 +417,73 @@ const DATA={
 ]
 };
 </script>
+<script>
+/* ── 움직이는 레오: 바탕 · 앞머리 · 눈동자를 따로 두고 매 순간 다시 그림 ── */
+const LIVE=(()=>{
+const EY=[{"x0":268,"U":[417.0,417.2,417.3,417.5,417.7,417.8,418.0,418.2,418.3,418.5,418.7,418.8,419.0,419.0,419.1,419.1,419.1,419.1,419.1,419.2,419.2,419.2,419.2,419.3,419.3,419.3,419.4,419.4,419.4,419.4,419.4,419.5,419.5,419.6,419.7,419.8,419.9,420.0,420.1,420.2,420.3,420.4,420.5,420.7,420.9,421.1,421.3,421.5,421.7,421.9,422.1,422.3,422.5,422.7,422.9,423.1,423.3,423.5,423.7,423.9,424.1,424.3,424.5,424.8,425.1,425.4,425.7,426.0,426.3,426.6,426.9,427.2,427.5,427.9,428.3,428.7,429.1,429.5,429.9,430.3,430.7,431.1,431.5,432.2,433.0,433.8,434.5,435.2,436.0,436.9,437.8,438.8,439.7,440.6,441.5,442.5,443.5,444.5,445.5,446.5,447.5,448.4,449.3,450.2,451.2,452.1,453.0],"L":[417.0,417.3,417.6,417.9,418.2,418.6,418.9,419.2,419.5,420.6,421.7,422.8,423.9,425.0,427.5,430.0,431.8,433.5,435.2,437.0,438.0,439.0,440.0,441.0,442.0,443.0,443.6,444.1,444.7,445.3,445.9,446.4,447.0,447.3,447.5,447.8,448.0,448.3,448.6,448.8,449.1,449.3,449.6,449.7,449.8,450.0,450.1,450.2,450.3,450.4,450.6,450.7,450.8,450.9,450.9,451.0,451.0,451.1,451.2,451.2,451.3,451.3,451.4,451.5,451.5,451.6,451.6,451.7,451.8,451.8,451.9,451.9,452.0,452.0,452.1,452.1,452.1,452.1,452.2,452.2,452.2,452.3,452.3,452.3,452.4,452.4,452.4,452.5,452.5,452.5,452.5,452.6,452.6,452.6,452.7,452.7,452.7,452.7,452.8,452.8,452.8,452.9,452.9,452.9,452.9,453.0,453.0],"T":[404.0,404.0,404.1,404.1,404.2,404.2,404.3,404.3,404.4,404.4,404.5,404.5,404.6,404.6,404.7,404.7,404.8,404.8,404.8,404.9,404.9,405.0,405.0,405.1,405.1,405.2,405.2,405.3,405.3,405.4,405.4,405.5,405.5,405.7,405.9,406.1,406.3,406.5,406.7,406.9,407.1,407.3,407.5,407.7,407.9,408.1,408.3,408.5,408.7,408.9,409.1,409.3,409.5,409.7,409.9,410.1,410.3,410.5,410.7,410.9,411.1,411.3,411.5,411.8,412.0,412.2,412.5,412.8,413.0,413.2,413.5,413.8,414.0,414.4,414.7,415.1,415.4,415.8,416.1,416.4,416.8,417.1,417.5,417.9,418.4,418.9,419.3,419.8,420.2,420.6,421.1,421.6,422.0,423.0,424.0,425.0,426.0,427.0,428.0,429.0,430.0,431.7,433.3,435.0,436.7,438.3,440.0],"A":[408.0,408.1,408.2,408.3,408.4,408.5,408.6,408.7,408.8,408.8,408.9,409.0,409.1,409.2,409.3,409.4,409.5,409.6,409.7,409.8,409.9,410.0,410.1,410.2,410.2,410.3,410.4,410.5,410.6,410.7,410.8,410.9,411.0,411.1,411.2,411.3,411.4,411.5,411.6,411.7,411.8,411.9,412.0,412.1,412.3,412.4,412.6,412.8,412.9,413.1,413.2,413.4,413.5,413.7,413.9,414.1,414.3,414.5,414.7,414.9,415.1,415.3,415.5,415.8,416.1,416.4,416.7,417.0,417.3,417.6,417.9,418.2,418.5,418.9,419.2,419.6,419.9,420.2,420.6,420.9,421.3,421.6,422.0,422.8,423.5,424.2,425.0,425.8,426.5,427.2,428.0,428.8,429.5,430.6,431.6,432.7,433.8,434.8,435.9,436.9,438.0,439.3,440.7,442.0,443.3,444.7,446.0]},{"x0":463,"U":[460.0,459.1,458.2,457.4,456.5,455.6,454.8,453.9,453.0,452.3,451.7,451.0,450.3,449.7,449.0,448.3,447.7,447.0,446.5,446.0,445.5,445.0,444.5,444.0,443.5,443.0,442.5,442.0,441.9,441.8,441.7,441.6,441.5,441.4,441.3,441.2,441.1,441.0,441.0,441.0,441.1,441.1,441.1,441.1,441.1,441.1,441.1,441.2,441.2,441.2,441.2,441.2,441.2,441.3,441.3,441.3,441.3,441.3,441.4,441.4,441.4,441.4,441.4,441.4,441.4,441.5,441.5,441.5,441.6,441.8,441.9,442.1,442.2,442.4,442.6,442.7,442.9,443.0,443.2,443.3,443.5,443.7,443.9,444.0,444.2,444.4,444.5,444.7,444.9,445.1,445.2,445.4,445.6,445.8,446.0,446.1,446.3,446.5,446.7,446.8,447.0,447.2,447.3,447.5,447.6,447.8,447.9,448.0],"L":[460.0,460.1,460.2,460.4,460.5,460.6,460.8,460.9,461.0,461.2,461.4,461.5,461.7,461.9,462.1,462.2,462.4,462.6,462.7,462.9,463.0,463.2,463.3,463.4,463.6,463.7,463.9,464.0,464.1,464.3,464.4,464.6,464.7,464.8,465.0,465.1,465.3,465.4,465.5,465.6,465.7,465.8,465.9,465.9,466.0,466.1,466.2,466.3,466.3,466.4,466.4,466.4,466.5,466.5,466.5,466.5,466.6,466.6,466.5,466.5,466.4,466.4,466.3,466.2,466.2,466.1,466.1,466.0,465.9,465.7,465.6,465.4,465.3,465.2,465.0,464.9,464.7,464.6,464.4,464.2,463.9,463.7,463.5,463.3,463.1,462.8,462.6,462.4,462.0,461.6,461.2,460.7,460.3,459.9,459.5,458.4,457.3,456.2,455.1,454.0,452.6,451.2,449.9,448.5,448.4,448.2,448.1,448.0],"T":[449.0,448.0,447.0,446.0,445.0,444.0,443.0,442.0,441.3,440.6,439.9,439.2,438.5,437.8,437.1,436.4,435.7,435.0,434.6,434.3,433.9,433.6,433.2,432.9,432.6,432.2,431.9,431.5,431.3,431.1,430.9,430.7,430.5,430.3,430.1,429.9,429.7,429.5,429.4,429.4,429.3,429.2,429.1,429.1,429.0,428.9,428.9,428.8,428.8,428.8,428.7,428.7,428.7,428.7,428.7,428.6,428.6,428.6,428.6,428.7,428.7,428.8,428.8,428.8,428.9,428.9,429.0,429.0,429.1,429.2,429.3,429.4,429.5,429.6,429.7,429.8,429.9,430.0,430.1,430.2,430.4,430.5,430.6,430.7,430.8,431.0,431.1,431.2,431.4,431.6,431.7,431.9,432.1,432.3,432.5,432.6,432.8,433.0,433.3,433.6,433.9,434.2,434.5,434.8,435.1,435.4,435.7,436.0],"A":[455.0,454.0,453.0,452.0,451.0,450.0,449.0,448.0,447.4,446.7,446.1,445.4,444.8,444.1,443.4,442.8,442.1,441.5,441.1,440.7,440.3,439.9,439.5,439.1,438.7,438.3,437.9,437.5,437.2,437.0,436.8,436.5,436.2,436.0,435.8,435.5,435.2,435.0,434.9,434.8,434.7,434.6,434.5,434.4,434.3,434.2,434.1,434.0,434.0,434.0,434.0,434.0,434.0,434.0,434.0,434.0,434.0,434.0,434.1,434.2,434.3,434.4,434.5,434.6,434.7,434.8,434.9,435.0,435.1,435.3,435.4,435.5,435.6,435.8,435.9,436.0,436.2,436.3,436.5,436.6,436.8,437.0,437.1,437.3,437.5,437.7,437.8,438.0,438.2,438.4,438.6,438.8,439.0,439.2,439.4,439.6,439.8,440.0,440.3,440.6,440.9,441.2,441.5,441.8,442.1,442.4,442.7,443.0]}],W=832,H=1216,PX=240,PY=380,PW=360,PH=120;
+const outs=[...document.querySelectorAll('canvas.live')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const S={gx:0,gy:0,hx:0,hy:0,tx:0,ty:0,on:false,seen:0},cl=(v,a,b)=>Math.min(b,Math.max(a,v)),ss=(a,b,v)=>{const t=cl((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+const VS='attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*vec2(832.,1216.);gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;varying vec2 p;uniform sampler2D B,A,E;uniform float t,br,el,er;uniform vec2 hd,wind;
+float g(vec2 q,vec2 c,vec2 r){vec2 d=(q-c)/r;return exp(-dot(d,d));}
+void main(){vec2 q=p;
+ float dep=g(q,vec2(415.,420.),vec2(270.,330.))+.25*g(q,vec2(400.,545.),vec2(75.,85.));
+ vec2 d=hd*dep;
+ float body=smoothstep(560.,860.,q.y);
+ d.y-=br*(.45*g(q,vec2(415.,380.),vec2(330.,420.))+body);d.x+=br*.35*body*(q.x-416.)/300.;
+ float L=(1.-smoothstep(20.,215.,q.y))*(1.-smoothstep(340.,390.,q.x))*smoothstep(150.,195.,q.x);
+ float R=(1.-smoothstep(20.,215.,q.y))*smoothstep(500.,550.,q.x)*(1.-smoothstep(690.,730.,q.x));
+ d+=vec2(el,abs(el)*.35)*L+vec2(er,abs(er)*.35)*R;
+ float so=smoothstep(190.,430.,q.y)*(1.-smoothstep(440.,560.,q.y));
+ float side=(1.-smoothstep(140.,215.,q.x))*smoothstep(95.,135.,q.x)+smoothstep(655.,700.,q.x)*(1.-smoothstep(735.,775.,q.x));
+ d.x+=side*so*(wind.x*4.+1.8*sin(t*1.7+q.y*.022));
+ float er1=g(q,vec2(249.,520.),vec2(15.,60.))*smoothstep(482.,545.,q.y);d.x+=er1*(3.2*sin(t*2.1)+wind.x*2.);
+ vec2 s=q-d;vec3 c=texture2D(B,s/vec2(832.,1216.)).rgb;
+ vec2 e=(s-vec2(240.,380.))/vec2(360.,120.);
+ if(e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.)c=texture2D(E,e).rgb;
+ float w=smoothstep(235.,475.,q.y);w*=w*.6+.4;
+ vec2 h=vec2(w*(wind.x*6.5+2.*sin(t*1.45+q.x*.028-q.y*.012)+1.1*sin(t*2.6+q.x*.07)),-w*abs(wind.x)*1.2);
+ vec2 a=(s-h-vec2(230.,150.))/vec2(384.,350.);
+ if(a.x>0.&&a.x<1.&&a.y>0.&&a.y<1.){vec4 k=texture2D(A,a);c=c*(1.-k.a)+k.rgb;}
+ gl_FragColor=vec4(c,1.);}`;
+let gl,U={},pc,pg,ic,ig,base,iris,masks,ok=false,last=-1;
+const setup=async()=>{const[b,h,i]=await Promise.all(['live_b.webp','live_h.webp','live_i.webp'].map(load));base=b;iris=i;
+  const c=document.createElement('canvas');c.width=W;c.height=H;gl=c.getContext('webgl',{alpha:false,antialias:false});if(!gl)throw 0;
+  const P=gl.createProgram();for(const[t,x]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(t);gl.shaderSource(s,x);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(P,s)}
+  gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');const al=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  for(const n of['B','A','E','t','br','el','er','hd','wind'])U[n]=gl.getUniformLocation(P,n);
+  const tex=(n,src,pre)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!!pre);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR)};
+  pc=document.createElement('canvas');pc.width=PW*2;pc.height=PH*2;pg=pc.getContext('2d');ic=pc.cloneNode();ig=ic.getContext('2d');
+  masks=EY.map(e=>{const q=new Path2D();e.U.forEach((y,i)=>q[i?'lineTo':'moveTo'](e.x0+i+.5-PX,y-PY));for(let i=e.L.length;i--;)q.lineTo(e.x0+i+.5-PX,e.L[i]-PY);q.closePath();return q});
+  tex(0,b);tex(1,h,1);eyes(0);tex(2,pc);gl.uniform1i(U.B,0);gl.uniform1i(U.A,1);gl.uniform1i(U.E,2);ok=true};
+/* 눈: 흰자 위에 눈동자를 놓고, 속눈썹 줄을 아래로 끌어내려 감김 */
+const eyes=b=>{pg.setTransform(2,0,0,2,0,0);pg.drawImage(base,PX,PY,PW,PH,0,0,PW,PH);
+  ig.setTransform(2,0,0,2,0,0);ig.globalCompositeOperation='source-over';ig.clearRect(0,0,PW,PH);ig.drawImage(iris,S.gx,S.gy,PW,PH);ig.globalCompositeOperation='destination-in';const u=new Path2D();masks.forEach(m=>u.addPath(m));ig.fill(u);
+  pg.drawImage(ic,0,0,PW,PH);if(b<.01)return;
+  const col=(e,f)=>{for(let i=0;i<e.U.length;i++){const dy=(e.L[i]-.8-e.U[i])*b;if(dy>.12)f(e.x0+i,e.T[i],e.A[i],e.U[i],dy)}};
+  EY.forEach((e,n)=>{const g=pg.createLinearGradient(0,e.T[40]-PY-2,0,e.L[50]-PY);g.addColorStop(0,'#cfc5cf');g.addColorStop(.45,'#e3dbe6');g.addColorStop(1,'#d3c4ce');pg.fillStyle=g;
+    const lid=new Path2D(),q=[];col(e,(x,T,A,y,dy)=>q.push([x-PX+.5,A-.6-PY,A+dy+1.5-PY]));if(!q.length)return;q.forEach((v,i)=>lid[i?'lineTo':'moveTo'](v[0],v[1]));q.slice().reverse().forEach(v=>lid.lineTo(v[0],v[2]));lid.closePath();pg.fill(lid);
+    if(!n){pg.save();pg.clip(lid);pg.strokeStyle='#86686d';pg.lineWidth=7;pg.beginPath();pg.moveTo(325-PX,409-PY);pg.lineTo(325-8*b-PX,413+36*b-PY);pg.stroke();pg.restore()}
+    col(e,(x,T,A,y,dy)=>pg.drawImage(base,x,A,1,y-A+.6,x-PX,A-PY+dy,1.02,y-A+.6))})};
+/* 깜빡임 시간표 */
+let nb=1500,bs=-1,dbl=0,tw=4000,tws=-9999,twl=1,force=0;
+const blink=n=>{if(bs>=0){const k=n-bs;if(k<75)return ss(0,75,k);if(k<115)return 1;if(k<255)return 1-ss(115,255,k);bs=-1;nb=n+(dbl?90:1800+Math.random()*3600);dbl=0}else if(n>nb){bs=n;dbl=Math.random()<.28?1:0}return 0};
+const frame=n=>{const t=n/1000,b=Math.max(blink(n),force);
+  let ax=S.tx,ay=S.ty;if(n-S.seen>5000){const k=Math.floor(t/2.7),r=Math.sin(k*91.7)*43758.5;ax=((r-Math.floor(r))-.5)*1.3;ay=Math.sin(k*3.1)*.25}
+  const kE=.22,kH=.045;S.gx+=(cl(ax,-1,1)*6.2-S.gx)*kE;S.gy+=(cl(ay,-1,1)*2.4-S.gy)*kE;S.hx+=(cl(ax,-1,1)*9-S.hx)*kH;S.hy+=(cl(ay,-1,1)*5-S.hy)*kH;
+  if(n>tw){tws=n;twl=Math.random()<.5?1:0;tw=n+3500+Math.random()*6000}const q=(n-tws)/420,ear=q<1?Math.sin(q*Math.PI*3)*(1-q)*11:0;
+  eyes(b);gl.activeTexture(gl.TEXTURE2);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pc);
+  gl.viewport(0,0,W,H);gl.uniform1f(U.t,t%1000);gl.uniform1f(U.br,Math.sin(t*1.55)*3.4);gl.uniform1f(U.el,twl?ear:ear*.25);gl.uniform1f(U.er,twl?-ear*.25:-ear);gl.uniform2f(U.hd,S.hx,S.hy);
+  gl.uniform2f(U.wind,.55*Math.sin(t*.83)+.3*Math.sin(t*1.9+1.3)-S.hx*.035,0);gl.drawArrays(gl.TRIANGLES,0,3);
+  for(const o of outs){if(!o.offsetParent&&!o.getClientRects().length)continue;const c=o.getContext('2d');if('eye'in o.dataset)c.drawImage(gl.canvas,PX-20,PY-20,PW+40,PH+40,PX-20,PY-20,PW+40,PH+40);else c.drawImage(gl.canvas,0,0)}};
+const loop=n=>{requestAnimationFrame(loop);if(document.hidden||n-last<22||!outs.some(o=>o.getClientRects().length&&o.getBoundingClientRect().bottom>0))return;last=n;frame(n)};
+const look=e=>{const o=outs.find(o=>!('eye'in o.dataset)&&o.getClientRects().length);if(!o)return;const r=o.getBoundingClientRect();S.tx=(e.clientX-r.left-r.width*.5)/(innerWidth*.42);S.ty=(e.clientY-r.top-r.height*.36)/(innerHeight*.5);S.seen=performance.now()};
+addEventListener('pointermove',look,{passive:true});addEventListener('pointerdown',look,{passive:true});
+const plain=()=>load('f0f02723c6.webp').then(i=>outs.forEach(o=>o.getContext('2d').drawImage(i,0,0)));
+plain().then(()=>still?0:setup().then(()=>{S.seen=-9999;requestAnimationFrame(loop)})).catch(e=>console.warn('live',e));
+return{frame,S,get ok(){return ok},set force(v){force=v},stop(){last=1e12},gl:()=>gl}})();
+</script>
 <script>{
 const $=i=>document.getElementById(i),D=DATA,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -444,7 +504,7 @@ for(const k in LIB)LIB[k].forEach((c,i)=>{c.k=k;c.i=i;const ts=Object.values(c.p
 
 /* ── 레오 말풍선 ── */
 let sT,jeal=0;const say=(t,ms=3000)=>{$('say').textContent=t;$('say').classList.add('on');clearTimeout(sT);sT=setTimeout(()=>$('say').classList.remove('on'),ms)};
-const mood=n=>{jeal=Math.max(0,Math.min(6,n));$('peek').style.setProperty('--open',50-jeal*5.5+'%')};
+const mood=n=>{jeal=Math.max(0,Math.min(6,n))};
 const JL=['…걔는 왜 봐요.','저보다 잘생겼어요?','흐음. 오래 보네요.','…저 여기 있는데요.','이제 그만 봐요.','…삐진 거 아니거든요.'];
 const react=c=>{if(c.name.includes('레오')){mood(0);return say('…네. 저 봐요.')}
   if(c.k==='pair')return Math.random()<.5&&say('…둘이 사이좋네요. 부러운 거 아니거든요.');
@@ -539,7 +599,7 @@ $('fr').innerHTML=D.친구.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="
 /* ── 주소에 따라 화면 바꾸기 ── */
 let at='';const PG={room:'room',leo:'leo',friends:'friends',oc:'lib',dream:'lib',pair:'lib'};
 const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k,n]=h.split('=');if(!PG[k]){k='room';n=null}let c=null;if(n&&LIB[k]){try{n=decodeURIComponent(n)}catch(e){}c=LIB[k].find(x=>x.name===n)}
-  const go=()=>{for(const v of['room','lib','leo','friends'])$(v).hidden=v!==PG[k];$('eye').hidden=true;$('nav').hidden=false;$('peek').hidden=PG[k]!=='lib';
+  const go=()=>{for(const v of['room','lib','leo','friends'])$(v).hidden=v!==PG[k];$('eye').hidden=true;$('nav').hidden=false;
     if(LIB[k]&&(kind!==k||!$('grid').children.length)){if(kind!==k)chip='';kind=k;draw();if(!c)$('lib').scrollTop=0}
     if(k!==at&&!LIB[k])$(PG[k]).scrollTop=0;
     if(c)show(c);else if(cur){cur=null;one.hidden=true;if(from?.isConnected)from.focus({preventScroll:true});from=null}
@@ -548,7 +608,7 @@ const route=()=>{$('say').classList.remove('on');let h=location.hash.slice(1),[k
     at=k};
   const same=PG[at]===PG[k]&&at;same?go():wink(go)};
 addEventListener('hashchange',route);
-if(PG[location.hash.slice(1).split('=')[0]])route();else $('eye').onclick=()=>{$('eye').onclick=null;const w=$('eye').querySelector('img').clientWidth;$('eye').querySelector('p').style.visibility=$('eye').querySelector('small').style.visibility='hidden';wink(()=>{history.replaceState(null,'','#room');route0()},{slow:1.5,x:innerWidth/2+w*.1104,y:innerHeight*.44+w*.0109,ly:innerHeight*.44,r:innerHeight*.215})};
+if(PG[location.hash.slice(1).split('=')[0]])route();else $('eye').onclick=()=>{$('eye').onclick=null;const w=$('eye').querySelector('canvas').clientWidth;$('eye').querySelector('p').style.visibility=$('eye').querySelector('small').style.visibility='hidden';wink(()=>{history.replaceState(null,'','#room');route0()},{slow:1.5,x:innerWidth/2+w*.1104,y:innerHeight*.44+w*.0109,ly:innerHeight*.44,r:innerHeight*.215})};
 const route0=()=>{busy=1;route();setTimeout(()=>say('…왔으면 보고 가요.'),900)};
 $('eye').focus({preventScroll:true});
 }</script>
