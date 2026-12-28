@@ -281,6 +281,16 @@ const DATA={
       "기본": "boy, adult, cat boy, animal ears, cat ears, tail, cat tail, pale skin, wolf cut, medium hair, multicolored hair, 1.4::split-color hair, left half black hair, right half pink hair::, eyes visible through hair, cat eyes, tsurime, hazel eyes, slit pupils",
       "의상": "black leather jacket, torn black mesh shirt, studded belt, silver rings, skull necklace"
     }, 스티커:["stk_97caf5b7_1.webp", "stk_97caf5b7_2.webp", "stk_97caf5b7_3.webp"] },
+  { name:"토리", sub:"", img:"oc_c2ba15fc.webp", pos:"50% 25%",
+    prompt:{
+      "기본": "1boy, toddler, 3 years old, 1.4::toddler proportions, big head, short stubby arms and legs::, 1.3::chubby round cheeks, big round eyes, slightly upturned eye corners::, amber eyes, 1.3::round black pupils::, 1.5::very short thin sparse eyebrows, eyebrows drawn with few fine sketchy lines, slightly furrowed slanted eyebrows::, tiny nose, one tiny fang, soft blush on cheeks, 1.4::medium length fluffy russet orange hair, shaggy layered hair covering ears and nape::, soft messy bangs above eyebrows, small strands sticking up, 1.3::fluffy white round red panda ears, black inner ears, oversized fluffy ringed red panda tail bigger than his body::",
+      "의상": "1.2::puffy russet orange padded jumpsuit, cream turtleneck::, cream mittens on strings, cream cable knit scarf with pom poms, tiny winter boots"
+    } },
+  { name:"노아", sub:"", img:"oc_3d7f06b6.webp", pos:"50% 10%",
+    prompt:{
+      "기본": "1boy, adult man, 26 years old, 1.2::gentle handsome face, defined jawline, calm serene expression::, tall, slender build, fair skin, 1.4::droopy eyes, half-lidded sleepy eyes::, 1.4::vivid sapphire blue eyes, pale icy blue ring around round black pupils::, long white eyelashes, soft straight eyebrows, small mole under each eye, 1.2::two tiny fangs::, 1.4::cream white hair, dark chocolate brown gradient hair tips::, 1.2::fluffy layered medium hair covering nape::, long loose bangs, 1.3::large fluffy ragdoll cat ears, dark chocolate brown ears with cream inner fur::, 1.3::huge fluffy dark chocolate brown cat tail::, soft pink blush on nose and knuckles",
+      "의상": "loose ivory knit cardigan slipping off shoulders, pale blue band collar shirt, cream wide trousers, thin blue ribbon tied around neck"
+    } },
   { name:"녹스", sub:"", img:"oc_bfd6504f.webp", pos:"50% 20%",
     prompt:{
       "기본": "boy, adult, white skin, short hair, bangs, choppy bangs, auburn hair, reddish brown hair, uneven eyes, heterochromia, red eyes, white eyes, x-shaped pupils, sharp teeth, stitches, neck, skeletal wings, halo, melting",
@@ -316,6 +326,11 @@ const DATA={
       "기본": "1boy, adult man, early 20s, 1.2::cute soft face, big round droopy eyes::, sky blue eyes, sparkling pupils, short upturned worried eyebrows, slim build, 1.3::human ears, extra sheep ears, two pairs of ears, floppy drooping sheep ears::, small curled ram horns, 1.2::soft loose wavy white hair::, medium short hair, airy bangs, slightly tousled, pale sky blue gradient hair tips, fair skin, rosy cheeks",
       "의상": "oversized fluffy white hoodie, sky blue scarf, sleeves past wrists, small bell on collar"
     }, 스티커:["stk_166115ce_1.webp", "stk_166115ce_2.webp", "stk_166115ce_3.webp"] },
+  { name:"시안", sub:"", img:"oc_441fdec5.webp", pos:"50% 10%",
+    prompt:{
+      "기본": "1boy, adult man, 27 years old, 1.2::elegant beautiful face, defined jawline::, tall, slender build, pale skin, 1.4::dark brown hair, iridescent metallic blue inner hair::, 1.2::layered medium hair covering nape::, wavy bangs parted to one side, 1.4::vivid blue eyelashes::, 1.3::iridescent blue eyes, diamond-shaped pupils::, upturned eyes, 1.2::small butterfly-shaped mole under left eye::, thin curved black antennae, 1.4::large morpho butterfly wings on back, shimmering metallic blue, black wing edges with small white dots::, faint blue shimmer on cheekbones and fingertips, silver ear cuffs",
+      "의상": "dark brown velvet long coat, metallic blue lining, black high collar shirt, blue gemstone brooch, slim black trousers"
+    } },
   { name:"토우마", sub:"", img:"817849d07b.webp", pos:"50% 20%",
     prompt:{
       "기본": "boy, adult male, handsome dokkaebi, supernatural humanoid, 1.5::ash gray skin::, 1.3::charcoal black skin undertones::, 1.5::pure white hair::, 1.4::white hair gradually transitioning into deep black toward the hair tips::, 1.3::smooth white-to-black gradient hair::, 1.5::vivid crimson red inner hair::, 1.4::red inner hair concentrated only on the lower inner layers underneath the outer hair::, wolf cut hairstyle, layered shaggy hair, tousled hair, sharp hair strands, 1.5::vivid crimson red eyes::, narrow vertical slit pupils, thin elongated cat-like pupils, feline eyes, single short dokkaebi horn on the right forehead, 1.5::crimson red horn gradually fading into deep black::, mysterious and intimidating aura, otherworldly beauty, sharp facial features, dark fantasy character design,",
@@ -608,7 +623,7 @@ let mem={};try{mem=JSON.parse(localStorage.leo||'{}')}catch(e){}
 const keep=(k,v)=>{mem[k]=v;try{localStorage.leo=JSON.stringify(mem)}catch(e){}};
 
 /* ── 캐릭터 정리: 성별 · 종족은 프롬프트를 읽고 알아서 나눔 (tags 를 직접 적으면 그것도 같이) ── */
-const KIND=[[/fox/i,'여우','수인'],[/rabbit|bunny/i,'토끼','수인'],[/otter/i,'해달','수인'],[/wolf (ears|beast|boy|girl)|wolfman/i,'늑대','수인'],[/lynx/i,'스라소니','수인'],[/nekomata|cat (girl|boy|ears)/i,'고양이','수인'],[/dalmatian/i,'달마시안','수인'],[/dog (ears|beast)|puppy|samoyed/i,'강아지','수인'],[/panther/i,'흑표범','수인'],[/sheep|lamb (ears|horn)/i,'양','수인'],[/crocodile/i,'악어','수인'],[/crow (wing|beast|demi)|raven/i,'까마귀','수인'],[/beastman|demi-human/i,'수인','수인'],[/dragon/i,'용','인외'],[/skeletal wings/i,'뼈 날개','인외'],[/dokkaebi/i,'도깨비','인외'],[/angel|feather wings/i,'천사','인외'],[/demon/i,'악마','인외'],[/ghost/i,'귀신','인외'],[/vampire/i,'뱀파이어','인외']];
+const KIND=[[/fox/i,'여우','수인'],[/rabbit|bunny/i,'토끼','수인'],[/otter/i,'해달','수인'],[/wolf (ears|beast|boy|girl)|wolfman/i,'늑대','수인'],[/lynx/i,'스라소니','수인'],[/nekomata|cat (girl|boy|ears)/i,'고양이','수인'],[/dalmatian/i,'달마시안','수인'],[/dog (ears|beast)|puppy|samoyed/i,'강아지','수인'],[/red panda/i,'레서판다','수인'],[/butterfly wings/i,'나비','수인'],[/panther/i,'흑표범','수인'],[/sheep|lamb (ears|horn)/i,'양','수인'],[/crocodile/i,'악어','수인'],[/crow (wing|beast|demi)|raven/i,'까마귀','수인'],[/beastman|demi-human/i,'수인','수인'],[/dragon/i,'용','인외'],[/skeletal wings/i,'뼈 날개','인외'],[/dokkaebi/i,'도깨비','인외'],[/angel|feather wings/i,'천사','인외'],[/demon/i,'악마','인외'],[/ghost/i,'귀신','인외'],[/vampire/i,'뱀파이어','인외']];
 const read=(t)=>{const s=String(t||''),k=KIND.filter(x=>x[0].test(s)),g=/^[^a-z]*(?:character \w,)?\s*(boy|girl)/i.exec(s);return{sex:g?(g[1].toLowerCase()==='boy'?'남캐':'여캐'):'',kinds:k.map(x=>x[1]),group:k.length?(k.some(x=>x[2]==='수인')?'수인':'인외'):'인간'}};
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(c=>{const n=c.charCodeAt()-44032;return n>=0&&n<11172?CHO[n/588|0]:c}).join('');
 const LIB={oc:D.자캐,dream:D.드림,pair:D.자관},NAME={oc:'자캐',dream:'드림',pair:'자관'};
