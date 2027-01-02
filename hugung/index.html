@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>누구를 들이시겠습니까</title>
+<meta name="claude:search" content="궁중 게임 광고를 패러디한 후궁 고르기 페이지. 참한 후궁 레오와 발칙한 후궁 도트 중 한 명을 누르면 대사가 나온다. 붉은색과 금색의 궁궐 분위기.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/song-myung@6.0.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hahmlet@6.0.1/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@6.0.1/800.css">
+<meta property="og:title" content="누구를 들이시겠습니까?">
+<meta property="og:description" content="참한 후궁 vs 발칙한 후궁">
+<meta property="og:image" content="https://ouoeeee.github.io/leo/hugung/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#2b0508;color:#fff3d6;color-scheme:dark;font:18px/1.5 "Song Myung","Nanum Myeongjo",serif;word-break:keep-all}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #fff3d6;outline-offset:-4px}
+#ad{position:relative;width:min(100vw,66dvh);min-width:min(100vw,340px);overflow:hidden;background:#7d0c12;container-type:inline-size;display:grid;grid-template-rows:auto auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="ad">
+<style>
+#scene{display:block;width:100%;height:auto;aspect-ratio:3/4}
+.t text{font-family:Hahmlet,"Song Myung",serif;font-weight:800}
+.sub text{font-family:"Noto Sans KR","Noto Sans CJK KR",sans-serif;font-weight:800;fill:#fff;stroke:#111;stroke-width:14;paint-order:stroke;stroke-linejoin:round}
+.pick{cursor:pointer;outline:0}.pick .pl{transition:transform .2s;transform-box:fill-box;transform-origin:center}.pick:hover .pl,.pick:focus-visible .pl{transform:scale(1.06)}
+#hand{pointer-events:none;animation:pick 4.4s infinite}
+@keyframes pick{0%,42%{translate:0 0}50%,92%{translate:640px 0}100%{translate:0 0}}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:3cqw 4cqw;background:#220606}
+footer button,#again{min-height:44px;font-size:max(15px,4.2cqw);border:.5cqw solid #d9ac54;background:#7d0c12}
+footer button:disabled{opacity:.65;cursor:default}
+#res{position:absolute;inset:0;background:#35040a;display:grid;grid-template-rows:1fr auto}
+#res[hidden]{display:none}
+#pic{position:relative;display:flex;padding-top:16cqw;min-height:0;overflow:hidden}
+#pic img{flex:1;width:0;height:100%;object-fit:cover;animation:in .6s}
+@keyframes in{from{transform:scale(1.12);opacity:0}}
+#pic h2{position:absolute;top:0;left:0;right:0;margin:0;height:16cqw;text-align:center;font-size:8cqw;font-weight:400;line-height:15cqw;background:#7d0c12;border-bottom:1cqw solid #d9ac54}
+#say{padding:4cqw 5cqw 5cqw;border-top:1cqw solid #d9ac54}
+#say p{margin:0 0 2.5cqw;font-size:max(15px,4.7cqw);line-height:1.4}
+#say b{font-weight:400;color:#f2cf86;margin-right:2cqw}
+#again{width:100%}
+</style>
+<svg id="scene" viewBox="0 0 1200 1600" role="group" aria-label="누구를 들이시겠습니까?"><defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff6c4"/><stop offset=".45" stop-color="#e2a63a"/><stop offset=".55" stop-color="#b97519"/><stop offset="1" stop-color="#ffdf86"/></linearGradient>
+<linearGradient id="teal" x2="0" y2="1"><stop stop-color="#5fb79b"/><stop offset=".5" stop-color="#237a68"/><stop offset="1" stop-color="#0d4a44"/></linearGradient>
+<linearGradient id="amb" x2="0" y2="1"><stop stop-color="#f3c05a"/><stop offset=".5" stop-color="#c98422"/><stop offset="1" stop-color="#8f520f"/></linearGradient>
+<linearGradient id="let" x2="0" y2="1"><stop offset=".15" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffdc7c"/><stop offset="1" stop-color="#e8a234"/></linearGradient>
+<radialGradient id="gv" cx=".4" cy=".3" r=".8"><stop stop-color="#fffdf4"/><stop offset=".6" stop-color="#fbe9c6"/><stop offset="1" stop-color="#d9b482"/></radialGradient>
+<filter id="ds" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dy="9" stdDeviation="9" flood-color="#1c0500" flood-opacity=".75"/></filter></defs>
+<image href="scene.webp" width="1200" height="1600"/>
+<g filter="url(#ds)"><path d="M79 62H1121Q1125 113 1155 147.0Q1125 181 1121 232H79Q75 181 45 147.0Q75 113 79 62Z" fill="url(#gold)" stroke="#5a2a06" stroke-width="5"/><path d="M88 71H1112Q1116 113 1141 147.0Q1116 181 1112 223H88Q84 181 59 147.0Q84 113 88 71Z" fill="url(#teal)" stroke="#7a4410" stroke-width="3"/><path d="M109 80H1091" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/><g transform="translate(95 147.0) scale(1 1)"><path d="M0-51q26 4 20 24t-22 8q-4-14 8-14M0 51q26-4 20-24t-22-8q-4 14 8 14" fill="none" stroke="#fff0ae" stroke-width="5" stroke-linecap="round"/><circle cx="-14" r="7" fill="#fff0ae"/></g><g transform="translate(1105 147.0) scale(-1 1)"><path d="M0-51q26 4 20 24t-22 8q-4-14 8-14M0 51q26-4 20-24t-22-8q-4 14 8 14" fill="none" stroke="#fff0ae" stroke-width="5" stroke-linecap="round"/><circle cx="-14" r="7" fill="#fff0ae"/></g><g class="t"><text x="600" y="177" font-size="86" text-anchor="middle" stroke="#3c1604" stroke-width="16" stroke-linejoin="round">누구를 들이시겠습니까?</text><text x="600" y="177" font-size="86" text-anchor="middle" fill="url(#let)">누구를 들이시겠습니까?</text></g></g>
+<g class="pick" id="l" tabindex="0" role="button" aria-label="참한 후궁 레오"><path d="M0 240H590V1600H0Z" fill="#0000"/><g class="pl" filter="url(#ds)"><path d="M56 1300H488Q492 1341 522 1368.0Q492 1395 488 1436H56Q52 1395 22 1368.0Q52 1341 56 1300Z" fill="url(#gold)" stroke="#5a2a06" stroke-width="5"/><path d="M65 1309H479Q483 1341 508 1368.0Q483 1395 479 1427H65Q61 1395 36 1368.0Q61 1341 65 1309Z" fill="url(#amb)" stroke="#7a4410" stroke-width="3"/><path d="M86 1318H458" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/><g transform="translate(72 1368.0) scale(1 1)"><path d="M0-41q26 4 20 24t-22 8q-4-14 8-14M0 41q26-4 20-24t-22-8q-4 14 8 14" fill="none" stroke="#fff0ae" stroke-width="5" stroke-linecap="round"/><circle cx="-14" r="7" fill="#fff0ae"/></g><g transform="translate(472 1368.0) scale(-1 1)"><path d="M0-41q26 4 20 24t-22 8q-4-14 8-14M0 41q26-4 20-24t-22-8q-4 14 8 14" fill="none" stroke="#fff0ae" stroke-width="5" stroke-linecap="round"/><circle cx="-14" r="7" fill="#fff0ae"/></g><g class="t"><text x="272" y="1390" font-size="64" text-anchor="middle" stroke="#3c1604" stroke-width="12" stroke-linejoin="round">참한 후궁</text><text x="272" y="1390" font-size="64" text-anchor="middle" fill="url(#let)">참한 후궁</text></g></g></g>
+<g class="pick" id="d" tabindex="0" role="button" aria-label="발칙한 후궁 도트"><path d="M590 240H1200V1600H590Z" fill="#0000"/><g class="pl" filter="url(#ds)"><path d="M712 1300H1144Q1148 1341 1178 1368.0Q1148 1395 1144 1436H712Q708 1395 678 1368.0Q708 1341 712 1300Z" fill="url(#gold)" stroke="#5a2a06" stroke-width="5"/><path d="M721 1309H1135Q1139 1341 1164 1368.0Q1139 1395 1135 1427H721Q717 1395 692 1368.0Q717 1341 721 1309Z" fill="url(#amb)" stroke="#7a4410" stroke-width="3"/><path d="M742 1318H1114" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/><g transform="translate(728 1368.0) scale(1 1)"><path d="M0-41q26 4 20 24t-22 8q-4-14 8-14M0 41q26-4 20-24t-22-8q-4 14 8 14" fill="none" stroke="#fff0ae" stroke-width="5" stroke-linecap="round"/><circle cx="-14" r="7" fill="#fff0ae"/></g><g transform="translate(1128 1368.0) scale(-1 1)"><path d="M0-41q26 4 20 24t-22 8q-4-14 8-14M0 41q26-4 20-24t-22-8q-4 14 8 14" fill="none" stroke="#fff0ae" stroke-width="5" stroke-linecap="round"/><circle cx="-14" r="7" fill="#fff0ae"/></g><g class="t"><text x="928" y="1390" font-size="64" text-anchor="middle" stroke="#3c1604" stroke-width="12" stroke-linejoin="round">발칙한 후궁</text><text x="928" y="1390" font-size="64" text-anchor="middle" fill="url(#let)">발칙한 후궁</text></g></g></g>
+<g class="sub" text-anchor="middle" pointer-events="none"><text id="s1" x="600" y="1508" font-size="52">참한 후궁</text><text id="s2" x="600" y="1566" font-size="46" font-style="italic">the gentle concubine</text></g>
+<g id="hand"><g transform="translate(395 1185) rotate(-24 80 90) scale(1.25)" filter="url(#ds)"><path d="M52 92V24Q52 4 70 4T88 24V78Q94 66 108 70 120 72 122 84 132 76 144 82 154 88 154 98 168 92 176 102 182 110 180 124L172 168Q166 196 138 200H92Q72 198 60 180L22 130Q12 114 24 104 36 98 48 110L52 116Z" fill="url(#gv)" stroke="#c79a62" stroke-width="3.500" stroke-linejoin="round"/><path d="M90 80V112M123 88V116M154 102V122" stroke="#d3ac78" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M62 24Q62 14 70 14" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M76 196Q112 212 152 194L156 214Q114 234 74 216Z" fill="#fff8e6" stroke="#c79a62" stroke-width="3.500"/></g></g>
+</svg>
+<footer><button id="both">둘 다 들인다</button><button id="skip" disabled>광고 건너뛰기 5</button></footer>
+<section id="res" hidden aria-live="polite"><div id="pic"></div><div id="say"><div id="lines"></div><button id="again">다시 고르기</button></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const R={
+ l:{t:'참한 후궁을 들였다',p:[['leo','55% 0%']],s:[['레오','정말… 저로 되시겠습니까.'],['레오','식기 전에 드십시오. 폐하 잔에는 아무것도 안 탔습니다. 폐하 잔에는요.'],['도트','아, 또 쟤야? 폐하, 문밖에서 다 들립니다.']]},
+ d:{t:'발칙한 후궁을 들였다',p:[['dot','45% 0%']],s:[['도트','역시. 보는 눈이 있으시네.'],['도트','꼬리요? 이건 그냥… 저 혼자 흔들리는 겁니다.'],['레오','…차는 두 잔 내오겠습니다. 한 잔은 저 녀석 겁니다.']]},
+ both:{t:'둘 다 들였다',p:[['leo','80% 0%'],['dot','42% 0%']],s:[['레오','폐하, 저쪽은 빼 주시지요.'],['도트','싫은데? 내가 먼저 왔는데?'],['레오','…그 부채, 부러뜨려도 됩니까.']]},
+ skip:{t:'둘 다 안 가고 있다',p:[['leo','80% 0%'],['dot','42% 0%']],s:[['도트','건너뛰기? 지금 저희를요?'],['레오','문 앞에서 기다리겠습니다. 아침까지요.'],['도트','추우니까 문은 좀 열어 주시고.']]}};
+const show=k=>{const r=R[k];
+ $('pic').innerHTML=r.p.map(([f,o])=>`<img src="${f}.webp" alt="" style="object-position:${o}">`).join('')+`<h2>${r.t}</h2>`;
+ $('lines').innerHTML=r.s.map(([n,x])=>`<p><b>${n}</b>${x}</p>`).join('');
+ $('res').hidden=false;$('again').focus({preventScroll:true})};
+for(const k in R){$(k).addEventListener('click',()=>show(k));$(k).addEventListener('keydown',e=>{if(!e.target.closest('button')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(k)}})}
+const S=[['참한 후궁','the gentle concubine'],['발칙한 후궁','the naughty concubine']];
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now();setInterval(()=>{const p=(performance.now()-t0)%4400/4400,i=p>.46&&p<.96?1:0;$('s1').textContent=S[i][0];$('s2').textContent=S[i][1]},100)}
+$('again').addEventListener('click',()=>{$('res').hidden=true;$('l').focus({preventScroll:true})});
+let n=5;const t=setInterval(()=>{n--;$('skip').textContent=n?'광고 건너뛰기 '+n:'광고 건너뛰기';if(!n){clearInterval(t);$('skip').disabled=false}},1000);
+}
+</script></body></html>
